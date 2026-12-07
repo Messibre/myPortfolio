@@ -58,8 +58,13 @@
   .page-scroll {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--charcoal) / 0.25) transparent;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  @media (min-width: 768px) {
+    .page-scroll {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+    }
   }
 
   .drop-cap::first-letter {

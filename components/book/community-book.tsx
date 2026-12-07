@@ -72,6 +72,9 @@ export function CommunityBook({ entry }: { entry: CommunityEntry }) {
           links={[
             { label: "Site", href: entry.links?.site },
             { label: "Telegram", href: entry.links?.telegram },
+            { label: "LinkedIn", href: entry.links?.linkedin ?? "" },
+            { label: "X", href: entry.links?.x ?? "" },
+            { label: "Email", href: entry.links?.email ? `mailto:${entry.links.email}` : "" },
           ]}
         />
       }

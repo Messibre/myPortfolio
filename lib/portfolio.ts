@@ -19,6 +19,7 @@ export interface ProjectLinks {
   source: string;
   demo: string;
   blog: string;
+  repos?: { label: string; href: string }[];
 }
 
 export type ProjectShelf = "works" | "web3";
@@ -54,7 +55,7 @@ export interface CommunityEntry {
   mission?: string;
   highlights: string[];
   stats: Stat[];
-  links: { site: string; telegram: string };
+  links: { site: string; telegram: string; linkedin?: string; x?: string; email?: string };
   plates: Plate[];
 }
 

@@ -86,6 +86,7 @@ export function ProjectBook({ project }: { project: Project }) {
             { label: "Live", href: project.links?.live },
             { label: "Code", href: project.links?.source },
             { label: "Demo", href: project.links?.demo },
+            ...(project.links?.repos ?? []),
           ]}
         />
       }
