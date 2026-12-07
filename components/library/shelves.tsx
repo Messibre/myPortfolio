@@ -45,7 +45,7 @@ export function Shelves() {
   const { author, method } = portfolio;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-14 px-4 md:gap-16">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 md:gap-10">
       <Shelf id="works" fade={false}>
         <li className="flex items-end gap-2 border-r border-foreground/10 pr-3 md:gap-2.5 md:pr-5">
           <BookSpine
