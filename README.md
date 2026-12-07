@@ -1,118 +1,91 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/%E2%80%93-The%20Midnight%20Library-%23D6BB87?style=for-the-badge&labelColor=020617" alt="The Midnight Library" />
-</p>
+# The Library of Meseret Birhanu
 
-<h1 align="center">
-  <br />
-  Meseret Birhanu
-  <br />
-  <sub>A Portfolio in Volumes</sub>
-</h1>
+A personal portfolio presented as a library. Each project, community role and reference volume is a book on a shelf: pick a spine, the book opens, and its pages hold the story, the stack, the evidence and the links.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16-020617?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=020617" alt="React 19" />
-  <img src="https://img.shields.io/badge/Framer%20Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-</p>
+Live site: [meseretbirhanu.vercel.app](https://meseretbirhanu.vercel.app)
 
----
+## Features
 
-> *Every project tells a story. This portfolio presents them the way stories are meant to be read -- as books on a shelf, waiting to be opened.*
+- **Bookshelf navigation.** Shelves for Selected Works, Web3, Community, and two reference volumes (The Author, The Method).
+- **Real URLs for every book.** Each book is a statically generated route (`/works/[slug]`, `/web3/[slug]`, `/community/[slug]`, `/author`, `/method`) and also opens as a dialog over the shelf when browsed in-app.
+- **Single source of truth.** All content lives in [`data/portfolio.json`](data/portfolio.json). Empty fields are hidden automatically, so unfinished entries never render as blank sections.
+- **SEO and discoverability.** Per-page metadata, canonical URLs, Open Graph images, JSON-LD (`Person`, `ProfilePage`, `SoftwareSourceCode`, `BreadcrumbList`), `sitemap.xml`, `robots.txt`, `manifest.webmanifest` and `llms.txt`.
+- **Accessible by default.** Keyboard-operable spines and dialogs, focus management, visible focus rings, semantic landmarks, and full `prefers-reduced-motion` support.
 
-## The Concept
+## Tech stack
 
-This is not a traditional portfolio. It is a **midnight library** -- a single dark room lined with glass shelves, where each project lives as a physical book. Visitors browse spines, pull a volume from the shelf, and read the full story in a two-page spread.
+| Area | Choice |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, React 19) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3 |
+| Motion | Framer Motion |
+| Icons | Lucide |
+| Analytics | Vercel Analytics |
+| Hosting | Vercel |
 
-The entire experience is built around tactile, analog metaphors:
+## Getting started
 
-| Metaphor | Implementation |
-|---|---|
-| **Bookshelf** | Glass shelf with parchment-toned book spines |
-| **Opening a book** | Shared layout animation that expands the spine into a two-page spread |
-| **Page turning** | Invisible hotspots with corner curl on hover and a full page-flip animation |
-| **Paper texture** | SVG noise overlays, deckle edges via `clipPath`, and a binding fold shadow |
-| **Award winners** | Gold foil borders and embossed seal icons |
-| **About Me** | An "Author's Preface" with a Table of Contents for social links |
-| **End of collection** | A typographic *Finis* page with ornamental fleurons |
-
-## Design System
-
-### Palette
-
-```
-Inkwell         #020617    hsl(222 47% 3%)     -- background
-Parchment       #C4A55A    hsl(39 45% 69%)     -- book covers & spines
-Parchment Light #D6C9A0    hsl(39 50% 82%)     -- highlights
-Charcoal        #1A1A1A    hsl(0 0% 10%)       -- ink-on-paper text
-Cyan Glow       #33C3E0    hsl(185 80% 55%)    -- shelf glow, accents
-Gold Foil       #D4A825    hsl(43 80% 55%)     -- award borders & seals
-```
-
-### Typography
-
-| Role | Font | Usage |
-|---|---|---|
-| **Headings** | Playfair Display | Book titles, section headers, "Finis" |
-| **Body & UI** | JetBrains Mono | Metadata, page numbers, navigation |
-
-## Architecture
-
-```
-app/
-  layout.tsx            -- fonts, metadata, viewport
-  page.tsx              -- renders <Bookshelf />
-  globals.css           -- design tokens
-
-components/
-  bookshelf.tsx         -- shelf layout, selection state, keyboard nav
-  book-spine.tsx        -- individual spine with parchment gradient, gold seal
-  open-book.tsx         -- two-page spread, flip zones, page curl,
-                           binding shadow, deckle edges, Finis page
-  noise-overlay.tsx     -- full-screen SVG grain texture
-
-lib/
-  projects.ts           -- project data & TypeScript types
-```
-
-### Key Interactions
-
-- **Hover a spine** -- lifts with a cyan glow shadow
-- **Click a spine** -- Framer Motion `layoutId` transition into the open book
-- **Hover the right 15% of the spread** -- top-right corner curls, tooltip reads *"Next Volume"*
-- **Click a flip zone** -- `rotateY` page-flip animation swaps to the adjacent project
-- **Arrow keys** -- flip forward / backward while a book is open
-- **Escape** -- return to the shelf
-- **Last page forward** -- reveals the *Finis* end page
-
-## Getting Started
+Requires Node.js 20+ and [pnpm](https://pnpm.io).
 
 ```bash
-# Install dependencies
+git clone https://github.com/Messibre/myPortfolio.git
+cd myPortfolio
 pnpm install
-
-# Start the dev server (Turbopack)
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
+| Script | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Run the linter |
+
+No environment variables are required.
+
+## Project structure
+
+```
+app/
+  (library)/          Shelf layout plus one route per book
+  cv/route.ts         Redirects /cv to the PDF in public/cv
+  sitemap.ts, robots.ts, manifest.ts, llms.txt/
+  icon.tsx, apple-icon.tsx, opengraph-image.tsx
+components/
+  library/            Header, shelves, spines, footer
+  book/               Book dialog, tabs, plate viewer, and one component per book type
+data/portfolio.json   All site content
+lib/
+  portfolio.ts        Typed access to the content, shelf helpers, URL helpers
+  seo.ts              Metadata and JSON-LD builders
+public/
+  cv/                 Downloadable CV
+  plates/             Project screenshots ("plates")
+```
+
+## Editing content
+
+Everything visible on the site comes from `data/portfolio.json`.
+
+- **Add a project:** append an object to `projects` with a unique `slug` and a `shelf` of `"works"` or `"web3"`. It appears on the shelf, gets its own route, and is added to the sitemap.
+- **Add screenshots:** place images in `public/plates/<slug>/` and list them in the project's `plates` array (`src`, `alt`, `caption`). Every plate needs meaningful `alt` text.
+- **Leave a field blank** (`""`, `[]` or omit it) to hide that section.
+- **Replace the CV:** overwrite `public/cv/Meseret_Birhanu_Nigus_Resume.pdf`.
+
 ## Deployment
 
-This project is optimized for [Vercel](https://vercel.com). Push to your connected branch and it deploys automatically.
-
-```bash
-# Or deploy manually
-npx vercel
-```
+The repository is connected to Vercel; every push to `main` deploys to production and every other branch gets a preview URL. To deploy your own copy, import the repository at [vercel.com/new](https://vercel.com/new) with the default settings.
 
 ## License
 
-MIT
+The **source code** is released under the [MIT License](LICENSE).
 
----
+The **content** (text in `data/portfolio.json`, the CV, screenshots, and personal branding) is © Meseret Birhanu Nigus, all rights reserved. If you fork this project, replace the content with your own.
 
-<p align="center">
-  <sub>Designed & built with care by <strong>Meseret Birhanu</strong></sub>
-</p>
+## Contact
+
+- GitHub: [@Messibre](https://github.com/Messibre)
+- Website: [meseretbirhanu.vercel.app](https://meseretbirhanu.vercel.app)

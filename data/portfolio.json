@@ -1,0 +1,910 @@
+{
+  "_notes": "Empty string or empty array = not provided: hide that element. 'kind' labels numbers honestly (live, testnet, simulated, award, fact). tier 1 = 3 plates, tier 2 = 2 plates. Keep UI copy minimal and spacious: no filler labels, no dates next to numbers. Never invent missing values.",
+  "site": {
+    "name": "Meseret Birhanu",
+    "url": "https://meseretportfolio.vercel.app",
+    "title": "Meseret Birhanu (MessiBre) | Full-Stack & Web3 Developer in Ethiopia",
+    "description": "Meseret Birhanu Nigus, also known as MessiBre, is a full-stack and blockchain developer in Ethiopia. Projects on Cardano, Solana and Ethereum, AI products, hackathon wins and developer community leadership.",
+    "tagline": "Full-stack & Web3 developer",
+    "location": "Addis Ababa, Ethiopia",
+    "cv": "/cv/Meseret_Birhanu_Nigus_Resume.pdf"
+  },
+  "author": {
+    "headline": "Full-stack & Web3 developer, 3rd-year Software Engineering student at Addis Ababa University",
+    "bio": [
+      "I build web products with Next.js and the MERN and PERN stacks, and I write smart contracts on Cardano, Solana and Ethereum.",
+      "I like to finish what I start, ask questions early instead of guessing, and look at a problem from more than one side before choosing a solution.",
+      "Alongside my own projects I lead technical teams and help grow developer communities in Ethiopia."
+    ],
+    "beyondCode": [
+      "I write from time to time about what I learn while building."
+    ],
+    "credit": "This site is built with Next.js, Tailwind CSS and Framer Motion."
+  },
+  "education": {
+    "school": "Addis Ababa University",
+    "degree": "B.Sc. in Software Engineering",
+    "years": "2024 to 2029 (expected)",
+    "current": "3rd year"
+  },
+  "experience": [
+    {
+      "org": "Zerohunger.AI",
+      "role": "Blockchain & Backend Developer",
+      "period": "Sep 2026 to present",
+      "place": "Remote, Germany",
+      "type": "job",
+      "summary": [
+        "Audit smart contracts.",
+        "Connect the backend to on-chain contracts."
+      ]
+    },
+    {
+      "org": "Swenetix Tech",
+      "role": "Software Engineering Intern",
+      "period": "Jun 2026 to Jul 2026",
+      "place": "Addis Ababa, Ethiopia",
+      "type": "paid internship",
+      "summary": [
+        "Worked inside an engineering team on real products, from coding and testing to working with senior developers."
+      ]
+    },
+    {
+      "org": "HH Consulting Architects & Engineers",
+      "role": "Frontend Developer Intern",
+      "period": "May 2026",
+      "place": "Addis Ababa, Ethiopia",
+      "type": "volunteer internship",
+      "summary": [
+        "Built the company website for an architecture and engineering firm with 30+ years of experience, using lazy-loaded cards to keep it fast."
+      ],
+      "link": "https://hh-consulting-fawn.vercel.app/"
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Solidity",
+      "Rust (Anchor)",
+      "Aiken"
+    ],
+    "Frontend": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Redux Toolkit",
+      "TanStack Query"
+    ],
+    "Backend": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST APIs",
+      "JWT auth"
+    ],
+    "Data": [
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma",
+      "Supabase"
+    ],
+    "Web3": [
+      "Cardano",
+      "Solana",
+      "Ethereum"
+    ],
+    "AI": [
+      "Gemini API",
+      "Groq API",
+      "Vercel AI SDK",
+      "RAG",
+      "MCP"
+    ],
+    "Testing & tools": [
+      "Vitest",
+      "Jest",
+      "Playwright",
+      "Git",
+      "Docker",
+      "CI/CD",
+      "Vercel"
+    ]
+  },
+  "achievements": {
+    "headline": "6 podium finishes in 10 hackathons, 2 of them international",
+    "items": [
+      {
+        "event": "Vercel Zero to Agent",
+        "project": "PersonaAI",
+        "result": "Global winner",
+        "year": 2026
+      },
+      {
+        "event": "Vercel Prompt to Production (Marketing category)",
+        "project": "Campaign-Kit",
+        "result": "Global winner",
+        "year": 2026
+      },
+      {
+        "event": "Break the Pattern (WTM Ethiopia)",
+        "project": "PersonaAI",
+        "result": "1st place",
+        "year": 2026
+      },
+      {
+        "event": "DirectEd Ethiopia Hackathon",
+        "project": "BlockPay",
+        "result": "1st place of 9 teams",
+        "year": 2025
+      },
+      {
+        "event": "Stark Hackathon",
+        "project": "WorkSim",
+        "result": "2nd place of 79 projects",
+        "year": 2026
+      },
+      {
+        "event": "GDG hackathon",
+        "project": "UniClub",
+        "result": "2nd place",
+        "year": 2026
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "worksim",
+      "shelf": "works",
+      "tier": 1,
+      "title": "WorkSim",
+      "pitch": "Your first job before you get your first job.",
+      "status": "Live",
+      "year": 2026,
+      "role": "Team Lead & System Architect",
+      "team": "Team of 5",
+      "stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "GitHub API",
+        "Chapa",
+        "Gemini",
+        "Groq"
+      ],
+      "problem": "New developers can't get a job without experience and can't get experience without a job. WorkSim breaks that loop with realistic tasks, real pull-request feedback and a way to prove your skills.",
+      "highlights": [
+        "Connects a user's GitHub account and creates a starter repository for their chosen track.",
+        "Hands out tickets that are worked on branches and delivered as pull requests, like on a real team.",
+        "Uses AI to review each pull request, give first feedback and produce a final score.",
+        "Awards certificates to users who reach the required results."
+      ],
+      "hardest": "We had one month to ship everything. I kept the code manageable by writing the system down first and splitting the work into small issues of two or three files each, so people rarely collided. Connecting GitHub, Chapa payments, email and two AI providers was kept safe by keeping each integration separate and handling AI failures explicitly.",
+      "stats": [
+        {
+          "value": "2nd",
+          "label": "Stark Hackathon, 79 projects",
+          "kind": "award"
+        },
+        {
+          "value": "1 month",
+          "label": "build time",
+          "kind": "fact"
+        }
+      ],
+      "links": {
+        "live": "https://worksim.ethiodeploy.com",
+        "source": "https://github.com/Lab-Lynx/WorkSim",
+        "demo": "https://youtu.be/oaTJmR_ZoCo",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "WorkSim landing page with the headline 'Your first job before you get your first job'",
+          "caption": "Landing page"
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "personaai",
+      "shelf": "works",
+      "tier": 1,
+      "title": "PersonaAI",
+      "pitch": "Turn a GitHub username and a resume into a finished portfolio site.",
+      "status": "Live",
+      "year": 2026,
+      "role": "Lead Developer",
+      "team": "Team of 8",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Gemini 2.5 Flash",
+        "Vercel AI SDK",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "problem": "Many people don't have a portfolio because they don't know design or don't want to host a site. PersonaAI builds one for them in seconds.",
+      "highlights": [
+        "Takes a GitHub username, a PDF resume and an optional Notion page, then generates a complete mobile-ready site.",
+        "Pulls real data from the GitHub API, a PDF parser and Notion so the AI works from facts.",
+        "Streams the page as it is generated, so users watch their portfolio appear.",
+        "Rotates API keys with a fallback, so a rate limit never shows an error to the user."
+      ],
+      "hardest": "The data came from three different sources. I gave each its own API route, merged the results into one structured object, and only then sent it to the AI, so no important details were lost.",
+      "stats": [
+        {
+          "value": "1st",
+          "label": "Vercel Zero to Agent, global",
+          "kind": "award"
+        },
+        {
+          "value": "1st",
+          "label": "Break the Pattern, WTM Ethiopia",
+          "kind": "award"
+        }
+      ],
+      "links": {
+        "live": "https://personaai-build.vercel.app/",
+        "source": "https://github.com/Messibre/personaai-build",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "campaign-kit",
+      "shelf": "works",
+      "tier": 1,
+      "title": "Campaign-Kit",
+      "pitch": "One campaign brief in, a landing page, emails and social posts out.",
+      "status": "Live",
+      "year": 2026,
+      "role": "Solo Developer",
+      "team": "Solo",
+      "stack": [
+        "Next.js",
+        "Gemini",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      "problem": "Keeping a landing page, an email sequence and social posts consistent normally takes three tools and hours of manual work.",
+      "highlights": [
+        "Reads one campaign brief and produces all three asset types.",
+        "Keeps the tone, key message and call to action the same across every format.",
+        "Built with Gemini for the writing and Next.js for the full-stack flow."
+      ],
+      "hardest": "Separate generations tended to repeat or contradict each other. I chained the prompts so the landing-page summary guides the emails and the emails guide the social posts, which makes them read as one campaign.",
+      "stats": [
+        {
+          "value": "1st",
+          "label": "Vercel Prompt to Production, Marketing, global",
+          "kind": "award"
+        }
+      ],
+      "links": {
+        "live": "https://campaign-kit-silk.vercel.app",
+        "source": "https://github.com/Messibre/campaignKit.git",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "athena-nexus",
+      "shelf": "works",
+      "tier": 1,
+      "title": "Athena Nexus",
+      "pitch": "A platform where women in tech build through challenges and show their work.",
+      "status": "Live",
+      "year": 2025,
+      "role": "Full-Stack Developer",
+      "team": "",
+      "stack": [
+        "React",
+        "Redux Toolkit",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Framer Motion"
+      ],
+      "problem": "Women learning tech need practical projects to apply their skills and a place where their work can be seen.",
+      "highlights": [
+        "Weekly challenges and milestone-based learning paths.",
+        "Members submit solutions through GitHub repositories.",
+        "A public gallery that shows completed projects.",
+        "An admin console so organizers manage users, challenges and submissions without touching the database."
+      ],
+      "hardest": "Designing secure login. Sessions use httpOnly cookies with short-lived access tokens and rotating refresh tokens, so no token is stored in the browser.",
+      "stats": [
+        {
+          "value": "44",
+          "label": "active teams",
+          "kind": "live"
+        },
+        {
+          "value": "10",
+          "label": "challenges",
+          "kind": "live"
+        },
+        {
+          "value": "5",
+          "label": "submissions",
+          "kind": "live"
+        }
+      ],
+      "links": {
+        "live": "https://athena-nexus.vercel.app/",
+        "source": "https://github.com/Messibre/Athena-Nexus",
+        "demo": "https://youtu.be/BpmNi4-gjJA",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "Athena Nexus page showing weekly challenges, milestones and a public gallery",
+          "caption": "Challenges, milestones and gallery"
+        },
+        {
+          "src": "",
+          "alt": "Athena Nexus statistics: 44 active teams, 10 challenges, 5 submissions",
+          "caption": "Community numbers"
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "unishare",
+      "shelf": "works",
+      "tier": 2,
+      "title": "UniShare",
+      "pitch": "A marketplace where students rent items from each other instead of buying.",
+      "status": "Prototype",
+      "year": 2026,
+      "role": "Solo Developer",
+      "team": "Solo",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Prisma",
+        "Chapa",
+        "Fayda eSignet",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Vitest"
+      ],
+      "problem": "Students need things like calculators, laptops and furniture for a short time. Buying is expensive, while other students already own them.",
+      "highlights": [
+        "Browse and search items by category.",
+        "Students list their own items and send rental requests.",
+        "Sign-in verified through Fayda eSignet, Ethiopia's national ID, in sandbox.",
+        "Chapa payments in test mode.",
+        "Admin dashboard for users, listings and rentals."
+      ],
+      "hardest": "Verifying users at scale. Admins checked every student by hand at first, which would not survive growth, so I connected the national ID API to automate it.",
+      "stats": [
+        {
+          "value": "1M+",
+          "label": "simulated records load-tested",
+          "kind": "simulated"
+        }
+      ],
+      "links": {
+        "live": "https://unishare-psi.vercel.app",
+        "source": "https://github.com/Messibre/unishare",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "UniShare browse page with category filters and item cards",
+          "caption": "Browsing items"
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "hisab-mezgeb",
+      "shelf": "works",
+      "tier": 2,
+      "title": "Hisab-Mezgeb",
+      "pitch": "A simple app for tracking daily income, expenses and customer debts.",
+      "status": "Live",
+      "year": 2026,
+      "role": "Solo Developer",
+      "team": "Solo",
+      "stack": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
+      "problem": "My father kept paper records of income, expenses and money customers owed him, which made it hard to see what came in, went out and was still owed.",
+      "highlights": [
+        "Records daily income and expenses.",
+        "Tracks each customer's debts and payments.",
+        "Works in Amharic and English.",
+        "Installs like an app, so it opens without a web link."
+      ],
+      "hardest": "Making it usable for people with very different technical experience, including older users. I removed features, kept screens simple and focused on everyday tasks.",
+      "stats": [
+        {
+          "value": "1 month",
+          "label": "in use at my father's business",
+          "kind": "live"
+        }
+      ],
+      "links": {
+        "live": "https://hisab-mezgeb.vercel.app/",
+        "source": "https://github.com/Messibre/hisabmezgeb",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "Hisab-Mezgeb income entry screen in Amharic",
+          "caption": "Recording income"
+        },
+        {
+          "src": "",
+          "alt": "Hisab-Mezgeb customer ledger in Amharic with a fully paid balance",
+          "caption": "A customer's ledger"
+        }
+      ]
+    },
+    {
+      "slug": "resort-ai",
+      "shelf": "works",
+      "tier": 2,
+      "title": "Resort AI",
+      "pitch": "Forecasts guest demand, staffing needs and revenue for resorts.",
+      "status": "Live",
+      "year": 2026,
+      "role": "Backend & AI Developer",
+      "team": "",
+      "stack": [
+        "Next.js",
+        "FastAPI",
+        "Supabase",
+        "Prophet"
+      ],
+      "problem": "Resort managers struggle to guess how many guests will come, how many staff to schedule and what revenue to expect.",
+      "highlights": [
+        "A forecasting model trained on two years of resort records.",
+        "Predicts guest arrivals, staff needs and revenue.",
+        "A FastAPI backend serves predictions to a Next.js dashboard, with Supabase for storage."
+      ],
+      "hardest": "Making the model accurate enough for real planning. We compared its forecasts with what actually happened and tuned it over many rounds.",
+      "stats": [
+        {
+          "value": "2 yrs",
+          "label": "of resort data used to train the forecast",
+          "kind": "fact"
+        }
+      ],
+      "links": {
+        "live": "https://kuriftu-resort-delta.vercel.app/",
+        "source": "https://github.com/Messibre/kuriftu-resort",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "block-pay",
+      "shelf": "web3",
+      "tier": 1,
+      "chain": "Cardano",
+      "title": "BlockPay",
+      "pitch": "Freelance escrow on Cardano: fund, deliver, get paid.",
+      "status": "Live",
+      "year": 2025,
+      "role": "Lead Developer",
+      "team": "Team of 3",
+      "stack": [
+        "Aiken",
+        "Mesh SDK",
+        "Node.js",
+        "Express",
+        "React",
+        "MongoDB"
+      ],
+      "problem": "Freelancers often wait for payment or lose money to bank fees and cross-border delays. BlockPay lets a client lock funds in a contract that pays out as work is delivered, with no middleman.",
+      "highlights": [
+        "Escrow contract written in Aiken, with milestone-based payouts.",
+        "A dispute path and an admin arbitration route.",
+        "Private keys stay on the user's side; the backend never touches a wallet signature.",
+        "REST APIs connect the chain to the React frontend."
+      ],
+      "hardest": "Learning blockchain development from scratch and making payments reliable when transactions fail. I studied how the chain handles transactions and worked through failure cases one by one.",
+      "stats": [
+        {
+          "value": "1st",
+          "label": "DirectEd Ethiopia, 9 teams",
+          "kind": "award"
+        }
+      ],
+      "links": {
+        "live": "https://block-pay-six.vercel.app/",
+        "source": "https://github.com/Messibre/BlockPay.git",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "solana-pilot",
+      "shelf": "web3",
+      "tier": 2,
+      "chain": "Solana",
+      "title": "SolanaPilot",
+      "pitch": "An AI toolkit that takes a Solana idea to a tested, devnet-deployed program.",
+      "status": "Devnet",
+      "year": 2026,
+      "role": "Solo Developer",
+      "team": "Solo",
+      "stack": [
+        "TypeScript",
+        "VS Code Extension API",
+        "Rust (Anchor)",
+        "Next.js",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "problem": "Hackathon builders, especially those with little access to paid AI tools, find Solana development slow. SolanaPilot automates the steps from idea to deployed program.",
+      "highlights": [
+        "A VS Code extension that runs one pipeline: plan, generate, build, test, review, deploy and register.",
+        "Reads compiler errors and repairs the code automatically, up to three times.",
+        "Works with Gemini, Anthropic, OpenAI-compatible providers or free offline Ollama models.",
+        "Security guards: sandboxed file access, blocked unsafe network requests, secret redaction and devnet-only deploys.",
+        "A web explorer to browse registered programs, with wallet sign-in."
+      ],
+      "hardest": "Keeping one automated AI workflow reliable and safe. I added time limits, token budgets and strict guardrails so failures are controlled and nothing unsafe can run.",
+      "stats": [
+        {
+          "value": "4",
+          "label": "AI providers supported",
+          "kind": "fact"
+        }
+      ],
+      "links": {
+        "live": "https://solana-pilot-registery.vercel.app/",
+        "source": "https://github.com/messibre/solanapilot",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "impact",
+      "shelf": "web3",
+      "tier": 2,
+      "chain": "Ethereum (Sepolia testnet)",
+      "title": "Proof of Impact",
+      "pitch": "Impact certificates anyone can verify, without exposing people who did not agree to be seen.",
+      "status": "Testnet demo",
+      "year": 2026,
+      "role": "Full-Stack & Smart Contract Developer",
+      "team": "Solo",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Solidity",
+        "Ethereum (Sepolia)",
+        "Cloudinary"
+      ],
+      "problem": "Impact reports can be faked, and publishing photos or stories of vulnerable people without real consent can harm them. Proof of Impact combines verifiable certificates with human stories shared only with consent.",
+      "highlights": [
+        "An admin dashboard for issuing certificates for milestones, workshops and programs.",
+        "Certificates are recorded on Ethereum with permanent IDs, alongside database records.",
+        "One-time-password uploads for voice notes and short videos.",
+        "Each participant decides whether their story is public, and can change it later without breaking the certificate.",
+        "Public verification pages with shareable links and QR codes."
+      ],
+      "hardest": "",
+      "stats": [
+        {
+          "value": "Sepolia",
+          "label": "Ethereum testnet deployment",
+          "kind": "testnet"
+        }
+      ],
+      "links": {
+        "live": "https://impact-silk-one.vercel.app",
+        "source": "https://github.com/messibre/impact",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "Proof of Impact home page: 'Impact people can actually see and trust'",
+          "caption": "Home page"
+        },
+        {
+          "src": "",
+          "alt": "Certificate verification box and privacy features",
+          "caption": "Verifying a certificate"
+        }
+      ]
+    },
+    {
+      "slug": "solidity-notebook",
+      "shelf": "web3",
+      "tier": 2,
+      "chain": "Ethereum",
+      "title": "Solidity Notebook",
+      "pitch": "Small Solidity contracts and experiments.",
+      "status": "Experiments",
+      "year": 2026,
+      "role": "Developer",
+      "team": "Solo",
+      "stack": [
+        "Solidity"
+      ],
+      "problem": "",
+      "highlights": [
+        "A public collection of small Ethereum smart contracts written while learning."
+      ],
+      "hardest": "",
+      "stats": [],
+      "links": {
+        "live": "",
+        "source": "",
+        "demo": "",
+        "blog": ""
+      },
+      "plates": []
+    }
+  ],
+  "community": [
+    {
+      "slug": "athena-nexus-community",
+      "title": "Athena Nexus Community",
+      "org": "Athena Nexus",
+      "role": "Co-founder",
+      "since": "",
+      "summary": "A community for women and girls in tech. It grew out of university web-development challenges and is moving toward professional skills and employability.",
+      "highlights": [
+        "Co-founded the community and help grow it through Telegram and LinkedIn.",
+        "Built the Athena Nexus platform the community uses (see Works).",
+        "Shaping its next phase around helping members become employable."
+      ],
+      "stats": [
+        {
+          "value": "192",
+          "label": "Telegram members",
+          "kind": "live"
+        }
+      ],
+      "links": {
+        "site": "https://athena-nexus.vercel.app/",
+        "telegram": ""
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "dev3pack-ethiopia",
+      "title": "Dev3Pack Ethiopia",
+      "org": "Dev3Pack",
+      "role": "Ethiopian Chapter Lead",
+      "since": "",
+      "summary": "I lead the Ethiopian chapter, connecting local developers to global Web3 opportunities.",
+      "highlights": [
+        "Host a local build station in Addis Ababa.",
+        "A project from our station won the global Best Agentic App track.",
+        "Help Ethiopian builders join global Web3 hackathons."
+      ],
+      "stats": [
+        {
+          "value": "30",
+          "label": "chapter members",
+          "kind": "live"
+        }
+      ],
+      "links": {
+        "site": "https://app.dev3pack.xyz/chapters/ethiopia",
+        "telegram": "https://t.me/dev3packethio"
+      },
+      "plates": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "slug": "sisterhood-squad",
+      "title": "Sisterhood Squad",
+      "org": "Millennium Fellowship",
+      "role": "Millennium Fellow",
+      "since": "2025",
+      "summary": "My project as a 2025 Millennium Fellow at Addis Ababa University.",
+      "highlights": [],
+      "stats": [],
+      "links": {
+        "site": "https://www.millenniumfellows.org/fellow/2025/aauet/meseret-birhanu-nigus",
+        "telegram": ""
+      },
+      "plates": []
+    }
+  ],
+  "method": {
+    "title": "How I Work",
+    "steps": [
+      {
+        "name": "Document",
+        "text": "Fill in my templates first: problem and solution, requirements, database, API, UI design, folder structure, function-level specs and tests."
+      },
+      {
+        "name": "Prepare",
+        "text": "Start from a template repo with CI/CD, configs, linting and Husky already set up."
+      },
+      {
+        "name": "Build",
+        "text": "Implement from the specs, one small step at a time."
+      },
+      {
+        "name": "Test",
+        "text": "Automated tests where they fit, Postman for APIs, and real people for the frontend."
+      },
+      {
+        "name": "Ship & track",
+        "text": "Deploy, then keep watching how it performs."
+      }
+    ]
+  },
+  "contact": {
+    "email": "messibre21@gmail.com",
+    "github": "https://github.com/Messibre",
+    "linkedin": "https://linkedin.com/in/meseret-birhanu-nigus",
+    "x": "https://x.com/MessiBre21",
+    "telegramChannel": "https://t.me/MessiBre",
+    "whatsapp": "https://wa.me/251925623029",
+    "upwork": "https://www.upwork.com/freelancers/~01542ab73556067a73",
+    "blog": {
+      "label": "Journal",
+      "url": "https://meseret-birhanu.vercel.app"
+    },
+    "youtube": "https://www.youtube.com/@MessiBre"
+  },
+  "seo": {
+    "alternateNames": [
+      "Meseret Birhanu Nigus",
+      "Messi Bre",
+      "MessiBre"
+    ],
+    "keywords": [
+      "Meseret Birhanu",
+      "Meseret Birhanu Nigus",
+      "Messi Bre",
+      "MessiBre",
+      "full-stack developer Ethiopia",
+      "blockchain developer Ethiopia",
+      "Web3 developer Addis Ababa",
+      "Cardano developer",
+      "Solana developer",
+      "Next.js developer",
+      "hackathon winner Ethiopia"
+    ],
+    "sameAs": [
+      "https://github.com/Messibre",
+      "https://linkedin.com/in/meseret-birhanu-nigus",
+      "https://x.com/MessiBre21",
+      "https://t.me/MessiBre",
+      "https://www.youtube.com/@MessiBre",
+      "https://www.upwork.com/freelancers/~01542ab73556067a73",
+      "https://meseret-birhanu.vercel.app"
+    ],
+    "ogImage": "/og.png"
+  }
+}

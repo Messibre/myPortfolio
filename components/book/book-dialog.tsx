@@ -1,0 +1,248 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { takePendingFlip, setPendingFlip, type FlipDirection } from "@/lib/flip-store";
+import type { Neighbour } from "@/lib/portfolio";
+
+interface BookDialogProps {
+  titleId: string;
+  spineHref: string;
+  volumeLabel?: string;
+  prev?: Neighbour;
+  next?: Neighbour;
+  left?: React.ReactNode;
+  right?: React.ReactNode;
+  rightFooter?: React.ReactNode;
+  single?: React.ReactNode;
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea';
+
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) ||
+    target.getAttribute("role") === "tab"
+  );
+}
+
+export function BookDialog({
+  titleId,
+  spineHref,
+  volumeLabel,
+  prev,
+  next,
+  left,
+  right,
+  rightFooter,
+  single,
+}: BookDialogProps) {
+  const router = useRouter();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [entry] = useState<FlipDirection | "open">(() => takePendingFlip() ?? "open");
+  const [closing, setClosing] = useState(false);
+  const leaving = useRef(false);
+
+  const close = useCallback(() => {
+    if (leaving.current) return;
+    leaving.current = true;
+    setClosing(true);
+  }, []);
+
+  const go = useCallback(
+    (direction: FlipDirection) => {
+      const target = direction === "next" ? next : prev;
+      if (!target || leaving.current) return;
+      leaving.current = true;
+      setPendingFlip(direction);
+      router.push(target.href, { scroll: false });
+    },
+    [next, prev, router],
+  );
+
+  /* Lock the shelf behind the book and move focus to the title. */
+  useEffect(() => {
+    const library = document.getElementById("library");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    library?.setAttribute("inert", "");
+    document.getElementById(titleId)?.focus({ preventScroll: true });
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      library?.removeAttribute("inert");
+      const spine = document.querySelector<HTMLElement>(`[data-spine="${spineHref}"]`);
+      spine?.focus({ preventScroll: true });
+    };
+  }, [titleId, spineHref]);
+
+  /* Keyboard: Escape closes, arrows turn pages, Tab stays inside the book. */
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !isTypingTarget(e.target)) {
+        e.preventDefault();
+        go(e.key === "ArrowRight" ? "next" : "prev");
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const nodes = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+          (el) => !el.hasAttribute("hidden") && el.offsetParent !== null,
+        );
+        if (nodes.length === 0) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [close, go]);
+
+  const entryAnimation =
+    entry === "next" ? "animate-flip-next" : entry === "prev" ? "animate-flip-prev" : "animate-book-open";
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center md:p-6">
+      <div
+        className={`absolute inset-0 bg-background/85 backdrop-blur-sm transition-opacity duration-200 ${
+          closing ? "opacity-0" : entry === "open" ? "animate-fade-in" : ""
+        }`}
+        onClick={close}
+        aria-hidden="true"
+      />
+
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onAnimationEnd={(e) => {
+          if (closing && e.target === e.currentTarget) router.push("/", { scroll: false });
+        }}
+        className={`relative flex h-full w-full flex-col overflow-y-auto bg-parchment text-charcoal shadow-[0_25px_60px_-12px_rgba(0,0,0,0.7)] md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] md:overflow-hidden md:rounded-sm ${
+          closing ? "animate-book-close" : entryAnimation
+        }`}
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, hsl(39 45% 75%) 0%, hsl(39 40% 68%) 50%, hsl(39 38% 64%) 100%)",
+        }}
+      >
+        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
+
+        {/* Close */}
+        <div className="sticky top-0 z-30 flex justify-end bg-parchment/90 px-4 py-3 md:absolute md:right-3 md:top-3 md:bg-transparent md:p-0">
+          <button
+            type="button"
+            onClick={close}
+            className="flex min-h-11 items-center gap-2 rounded border border-charcoal/20 bg-charcoal/[0.06] px-3 transition-colors hover:bg-charcoal/[0.12]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+            <span className="font-serif text-sm italic">Return to shelf</span>
+          </button>
+        </div>
+
+        {single ? (
+          <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+            <div className="page-scroll min-h-0 flex-1 px-6 pb-12 pt-2 md:overflow-y-auto md:px-16 md:pt-14">
+              {single}
+            </div>
+          </div>
+        ) : (
+          <div className="relative z-10 flex min-h-0 flex-1 flex-col md:flex-row">
+            {/* Binding fold */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-12 -translate-x-1/2 md:block"
+              style={{
+                background:
+                  "linear-gradient(to right, transparent, rgba(0,0,0,0.07) 30%, rgba(0,0,0,0.17) 50%, rgba(0,0,0,0.07) 70%, transparent)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="page-scroll min-h-0 px-6 pb-8 pt-2 md:flex-1 md:overflow-y-auto md:pb-12 md:pl-14 md:pr-10 md:pt-14">
+              {left}
+            </div>
+            <div className="mx-6 h-px bg-charcoal/15 md:hidden" aria-hidden="true" />
+            <div className="flex min-h-0 flex-col md:flex-1">
+              <div className="page-scroll min-h-0 flex-1 px-6 pb-8 pt-8 md:overflow-y-auto md:pb-12 md:pl-10 md:pr-14 md:pt-16">
+                {right}
+              </div>
+              {rightFooter ? (
+                <div className="px-6 pb-4 md:pl-10 md:pr-14">{rightFooter}</div>
+              ) : null}
+            </div>
+          </div>
+        )}
+
+        {/* Page-turn strips on the outer edges (desktop) */}
+        {prev ? (
+          <button
+            type="button"
+            onClick={() => go("prev")}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="group absolute inset-y-0 left-0 z-20 hidden w-8 cursor-w-resize md:block"
+          >
+            <span className="absolute inset-y-6 left-0 w-full bg-gradient-to-r from-charcoal/0 to-charcoal/0 transition-colors group-hover:from-charcoal/10" />
+          </button>
+        ) : null}
+        {next ? (
+          <button
+            type="button"
+            onClick={() => go("next")}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="group absolute inset-y-0 right-0 z-20 hidden w-8 cursor-e-resize md:block"
+          >
+            <span className="absolute inset-y-6 right-0 w-full bg-gradient-to-l from-charcoal/0 to-charcoal/0 transition-colors group-hover:from-charcoal/10" />
+          </button>
+        ) : null}
+
+        {/* Page navigation */}
+        <nav
+          aria-label="Volumes"
+          className="relative z-20 flex items-center justify-between gap-2 border-t border-charcoal/15 px-4 py-1.5 md:px-12"
+        >
+          <button
+            type="button"
+            onClick={() => go("prev")}
+            disabled={!prev}
+            aria-label={prev ? `Previous volume: ${prev.title}` : "No previous volume"}
+            className="flex min-h-11 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span className="max-w-[9rem] truncate md:max-w-none">{prev?.title ?? "Previous"}</span>
+          </button>
+          {volumeLabel ? (
+            <span className="font-mono text-xs tracking-[0.2em] text-ink-muted">{volumeLabel}</span>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => go("next")}
+            disabled={!next}
+            aria-label={next ? `Next volume: ${next.title}` : "No next volume"}
+            className="flex min-h-11 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
+          >
+            <span className="max-w-[9rem] truncate md:max-w-none">{next?.title ?? "Next"}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </nav>
+      </div>
+    </div>
+  );
+}
