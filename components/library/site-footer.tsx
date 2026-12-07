@@ -7,7 +7,7 @@ export function SiteFooter() {
       <p className="font-serif text-base italic text-foreground/80">Write to the author</p>
       <ContactLinks tone="night" />
       <p className="font-mono text-xs text-muted-foreground">
-        {portfolio.site.location} {"\u00B7"} Built with Next.js
+        {portfolio.site.location}
       </p>
     </footer>
   );

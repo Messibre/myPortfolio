@@ -51,6 +51,7 @@ export interface CommunityEntry {
   role: string;
   since: string;
   summary: string;
+  mission?: string;
   highlights: string[];
   stats: Stat[];
   links: { site: string; telegram: string };
@@ -108,7 +109,7 @@ export interface Portfolio {
   achievements: { headline: string; items: Achievement[] };
   projects: Project[];
   community: CommunityEntry[];
-  method: { title: string; steps: { name: string; text: string }[] };
+  method: { title: string; intro?: string; steps: { name: string; text: string }[] };
   contact: Contact;
   seo: {
     alternateNames: string[];
@@ -222,38 +223,37 @@ export interface ShelfPosition {
   next?: Neighbour;
 }
 
-export function getShelfPosition(shelf: ShelfId, slug: string): ShelfPosition {
+const AUTHOR_BOOK: Neighbour = { href: "/author", title: "The Author" };
+/** The Method closes the Web3 shelf, so it is the last volume in that sequence. */
+const METHOD_BOOK: Neighbour = { href: "/method", title: "The Method" };
+
+function shelfSequence(shelf: ShelfId): Neighbour[] {
   const items = (shelf === "community" ? getShelf("community") : getShelf(shelf)) as {
     slug: string;
     title: string;
   }[];
-  const index = items.findIndex((item) => item.slug === slug);
-  const prev = items[index - 1];
-  const next = items[index + 1];
+  const books = items.map((item) => ({ href: bookHref(shelf, item.slug), title: item.title }));
+  return shelf === "web3" ? [...books, METHOD_BOOK] : books;
+}
+
+function positionIn(sequence: Neighbour[], href: string): ShelfPosition {
+  const index = sequence.findIndex((book) => book.href === href);
   return {
     index,
-    total: items.length,
-    prev: prev ? { href: bookHref(shelf, prev.slug), title: prev.title } : undefined,
-    next: next ? { href: bookHref(shelf, next.slug), title: next.title } : undefined,
+    total: sequence.length,
+    prev: sequence[index - 1],
+    next: sequence[index + 1],
   };
 }
 
-/** The two reference volumes form their own short sequence. */
-export const REFERENCE_BOOKS = [
-  { href: "/author", title: "The Author" },
-  { href: "/method", title: "The Method" },
-] as const;
+export function getShelfPosition(shelf: ShelfId, slug: string): ShelfPosition {
+  return positionIn(shelfSequence(shelf), bookHref(shelf, slug));
+}
 
 export function getReferencePosition(href: "/author" | "/method"): ShelfPosition {
-  const index = REFERENCE_BOOKS.findIndex((b) => b.href === href);
-  const prev = REFERENCE_BOOKS[index - 1];
-  const next = REFERENCE_BOOKS[index + 1];
-  return {
-    index,
-    total: REFERENCE_BOOKS.length,
-    prev: prev ? { href: prev.href, title: prev.title } : undefined,
-    next: next ? { href: next.href, title: next.title } : undefined,
-  };
+  return href === "/method"
+    ? positionIn(shelfSequence("web3"), href)
+    : positionIn([AUTHOR_BOOK], href);
 }
 
 /* ── Derived facts ────────────────────────────────────────── */

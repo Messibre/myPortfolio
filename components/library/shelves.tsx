@@ -55,13 +55,6 @@ export function Shelves() {
             index={0}
             variant="leather"
           />
-          <BookSpine
-            href="/method"
-            title="The Method"
-            description={method.title}
-            index={1}
-            variant="leather"
-          />
         </li>
         {works.map((project, i) => (
           <li key={project.slug}>
@@ -91,6 +84,15 @@ export function Shelves() {
               />
             </li>
           ))}
+          <li className="border-l border-foreground/10 pl-3 md:pl-5">
+            <BookSpine
+              href="/method"
+              title="The Method"
+              description={method.title}
+              index={1}
+              variant="leather"
+            />
+          </li>
         </Shelf>
       ) : null}
 

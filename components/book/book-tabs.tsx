@@ -43,7 +43,7 @@ export function BookTabs({ tabs }: { tabs: BookTab[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Book sections" className="mb-6 flex flex-wrap gap-1.5">
+      <div role="tablist" aria-label="Book sections" className="mb-4 flex flex-wrap gap-1.5">
         {tabs.map((tab, i) => {
           const selected = i === active;
           return (
@@ -60,7 +60,7 @@ export function BookTabs({ tabs }: { tabs: BookTab[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`ribbon relative min-h-11 px-4 pb-3 pt-2 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+              className={`ribbon relative min-h-10 px-3 pb-3 pt-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
                 selected
                   ? "bg-charcoal text-parchment-light"
                   : "bg-charcoal/[0.08] text-ink-muted hover:bg-charcoal/[0.14] hover:text-charcoal"

@@ -1,4 +1,5 @@
 import { BookDialog } from "@/components/book/book-dialog";
+import { BookTabs, type BookTab } from "@/components/book/book-tabs";
 import { PlateViewer } from "@/components/book/plate-viewer";
 import {
   BookTitle,
@@ -7,7 +8,6 @@ import {
   NumberedList,
   Prose,
   RunningLabel,
-  SmallHeading,
   Stats,
 } from "@/components/book/parts";
 import { loadPlates } from "@/lib/plates";
@@ -15,6 +15,7 @@ import {
   SHELF_LABELS,
   bookHref,
   getShelfPosition,
+  hasText,
   nonEmpty,
   toRoman,
   type CommunityEntry,
@@ -25,6 +26,17 @@ export function CommunityBook({ entry }: { entry: CommunityEntry }) {
   const volume = `Vol. ${toRoman(position.index + 1)} / ${toRoman(position.total)}`;
   const titleId = `book-title-${entry.slug}`;
   const plates = loadPlates(entry.plates);
+
+  const tabs: BookTab[] = [];
+  if (hasText(entry.summary)) {
+    tabs.push({ id: "story", label: "Story", content: <Prose text={entry.summary} dropCap /> });
+  }
+  if (nonEmpty(entry.highlights).length > 0) {
+    tabs.push({ id: "highlights", label: "Highlights", content: <NumberedList items={entry.highlights} /> });
+  }
+  if (plates.length > 0) {
+    tabs.push({ id: "plates", label: "Plates", content: <PlateViewer plates={plates} /> });
+  }
 
   return (
     <BookDialog
@@ -45,24 +57,16 @@ export function CommunityBook({ entry }: { entry: CommunityEntry }) {
             ]}
           />
           <Stats stats={entry.stats} />
+          {hasText(entry.mission) ? (
+            <blockquote className="mt-6 border-t border-charcoal/15 pt-4">
+              <p className="text-pretty font-serif text-base italic leading-relaxed text-charcoal/90">
+                {entry.mission}
+              </p>
+            </blockquote>
+          ) : null}
         </>
       }
-      right={
-        <div className="flex flex-col gap-2">
-          <Prose text={entry.summary} dropCap />
-          {nonEmpty(entry.highlights).length > 0 ? (
-            <>
-              <SmallHeading>Highlights</SmallHeading>
-              <NumberedList items={entry.highlights} />
-            </>
-          ) : null}
-          {plates.length > 0 ? (
-            <div className="mt-6">
-              <PlateViewer plates={plates.slice(0, 1)} />
-            </div>
-          ) : null}
-        </div>
-      }
+      right={<BookTabs tabs={tabs} />}
       rightFooter={
         <LinkButtons
           links={[

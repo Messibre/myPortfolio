@@ -3,7 +3,7 @@ import { hasText, portfolio } from "@/lib/portfolio";
 import { SiteTitle } from "@/components/library/site-title";
 
 export function SiteHeader() {
-  const { site, achievements, contact } = portfolio;
+  const { site, contact } = portfolio;
 
   return (
     <header className="relative w-full">
@@ -42,11 +42,6 @@ export function SiteHeader() {
           </p>
           <span className="h-px w-8 bg-parchment/25" aria-hidden="true" />
         </div>
-        {hasText(achievements?.headline) ? (
-          <p className="mt-4 text-pretty font-serif text-base italic leading-relaxed text-gold">
-            {achievements.headline}
-          </p>
-        ) : null}
       </div>
     </header>
   );

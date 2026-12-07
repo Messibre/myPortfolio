@@ -205,19 +205,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "WorkSim landing page with the headline 'Your first job before you get your first job'",
+          "src": "worksim.png",
+          "alt": "WorkSim landing page with the headline \"Your first job before you get your first job.\"",
           "caption": "Landing page"
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
         }
       ]
     },
@@ -267,19 +257,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "personaai.png",
+          "alt": "PersonaAI landing page: \"Create a stunning portfolio that gets you noticed\", with the step-by-step builder below",
+          "caption": "Landing page"
         }
       ]
     },
@@ -321,19 +301,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "campaign-kit.png",
+          "alt": "Campaign Kit Studio landing page in black and gold: \"Your Marketing Campaign Kit\"",
+          "caption": "Landing page"
         }
       ]
     },
@@ -388,19 +358,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "Athena Nexus page showing weekly challenges, milestones and a public gallery",
-          "caption": "Challenges, milestones and gallery"
-        },
-        {
-          "src": "",
-          "alt": "Athena Nexus statistics: 44 active teams, 10 challenges, 5 submissions",
-          "caption": "Community numbers"
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "athena-nexus.png",
+          "alt": "Athena Nexus home page with the motto \"Discipline is the motivation\" and weekly challenge call to action",
+          "caption": "Home page"
         }
       ]
     },
@@ -450,14 +410,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "UniShare browse page with category filters and item cards",
-          "caption": "Browsing items"
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "unishare.png",
+          "alt": "UniShare browse page: a grid of rental items with categories and prices in ETB per day",
+          "caption": "Browse page"
         }
       ]
     },
@@ -501,14 +456,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "Hisab-Mezgeb income entry screen in Amharic",
-          "caption": "Recording income"
-        },
-        {
-          "src": "",
-          "alt": "Hisab-Mezgeb customer ledger in Amharic with a fully paid balance",
-          "caption": "A customer's ledger"
+          "src": "hisab-mezgeb.png",
+          "alt": "Hisab-Mezgeb mobile entry screen in Tigrinya for recording an amount, date and note",
+          "caption": "Mobile entry screen"
         }
       ]
     },
@@ -550,14 +500,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "resort-ai.png",
+          "alt": "Gezana Solution admin panel: the Prediction & Pricing dashboard with occupancy versus suggested price",
+          "caption": "Prediction & pricing dashboard"
         }
       ]
     },
@@ -603,19 +548,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "block-pay.png",
+          "alt": "BlockPay landing page: \"The Future of Freelance Escrow\" on Cardano, with the four-step workflow",
+          "caption": "Landing page"
         }
       ]
     },
@@ -662,14 +597,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
-        },
-        {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "solana-pilot.png",
+          "alt": "SolanaPilot registry explorer listing programs registered from the VS Code extension on Solana devnet",
+          "caption": "Registry explorer"
         }
       ]
     },
@@ -719,14 +649,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "Proof of Impact home page: 'Impact people can actually see and trust'",
-          "caption": "Home page"
-        },
-        {
-          "src": "",
-          "alt": "Certificate verification box and privacy features",
-          "caption": "Verifying a certificate"
+          "src": "impact.png",
+          "alt": "Proof of Impact landing page: \"Impact people can actually see, and trust\", with a Sepolia verified badge",
+          "caption": "Landing page"
         }
       ]
     },
@@ -828,38 +753,51 @@
       "org": "Millennium Fellowship",
       "role": "Millennium Fellow",
       "since": "2025",
-      "summary": "My project as a 2025 Millennium Fellow at Addis Ababa University.",
-      "highlights": [],
-      "stats": [],
+      "summary": "A support group I started with around 40 girls from Tigray who study at Addis Ababa University. We all lived through the three-year war; these girls are strong, very smart and mostly doing great in their studies. School is not enough on its own, so we help each other grow in tech, leadership, communication and confidence.",
+      "highlights": [
+        "Started the group with around 40 Tigrayan students at Addis Ababa University.",
+        "We share free courses with each other, like the SheCodes coding lessons.",
+        "Next: inviting senior students and professionals to guide us and share their experience.",
+        "The goal is to meet weekly in person, in a small classroom, to learn together, discuss and practise skills."
+      ],
+      "stats": [
+        {
+          "value": "~40",
+          "label": "members",
+          "kind": "fact"
+        }
+      ],
       "links": {
         "site": "https://www.millenniumfellows.org/fellow/2025/aauet/meseret-birhanu-nigus",
         "telegram": ""
       },
-      "plates": []
+      "plates": [],
+      "mission": "To create a safe, loving space where we grow not just as students, but as future leaders and change-makers."
     }
   ],
   "method": {
     "title": "How I Work",
+    "intro": "Every project goes through the same five stages. Most of the thinking happens before I write any code, so the build stays calm even when the deadline is short.",
     "steps": [
       {
         "name": "Document",
-        "text": "Fill in my templates first: problem and solution, requirements, database, API, UI design, folder structure, function-level specs and tests."
+        "text": "I start by filling in my own templates: problem and solution, requirements, database schema, API contract, UI design, folder structure, and specs for each function with its tests. Then I know exactly what I am building, and any teammate can pick up a part."
       },
       {
         "name": "Prepare",
-        "text": "Start from a template repo with CI/CD, configs, linting and Husky already set up."
+        "text": "I never start from an empty folder. Each project begins from a template repository with CI/CD, configuration, linting and Husky pre-commit hooks ready, so quality checks run from the first commit."
       },
       {
         "name": "Build",
-        "text": "Implement from the specs, one small step at a time."
+        "text": "I build straight from the specs, one small step at a time. On a team I split work into small issues of a few files each, so pull requests stay easy to review and conflicts stay rare."
       },
       {
         "name": "Test",
-        "text": "Automated tests where they fit, Postman for APIs, and real people for the frontend."
+        "text": "Automated tests where they fit, Postman for every API endpoint, and real people for the frontend. Watching someone use it catches what no test suite will."
       },
       {
         "name": "Ship & track",
-        "text": "Deploy, then keep watching how it performs."
+        "text": "I deploy early and keep watching: how it performs, where it breaks and how people use it. That feedback goes back into the documents for the next round."
       }
     ]
   },

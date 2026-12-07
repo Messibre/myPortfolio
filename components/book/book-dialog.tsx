@@ -159,7 +159,7 @@ export function BookDialog({
 
         {single ? (
           <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-            <div className="page-scroll min-h-0 flex-1 px-6 pb-12 pt-2 md:overflow-y-auto md:px-16 md:pt-14">
+            <div className="page-scroll min-h-0 flex-1 px-6 pb-8 pt-2 md:overflow-y-auto md:px-16 md:pt-10">
               {single}
             </div>
           </div>
@@ -174,12 +174,12 @@ export function BookDialog({
               }}
               aria-hidden="true"
             />
-            <div className="page-scroll min-h-0 px-6 pb-8 pt-2 md:flex-1 md:overflow-y-auto md:pb-12 md:pl-14 md:pr-10 md:pt-14">
+            <div className="page-scroll min-h-0 px-6 pb-8 pt-2 md:flex-1 md:overflow-y-auto md:pb-8 md:pl-14 md:pr-10 md:pt-10">
               {left}
             </div>
             <div className="mx-6 h-px bg-charcoal/15 md:hidden" aria-hidden="true" />
             <div className="flex min-h-0 flex-col md:flex-1">
-              <div className="page-scroll min-h-0 flex-1 px-6 pb-8 pt-8 md:overflow-y-auto md:pb-12 md:pl-10 md:pr-14 md:pt-16">
+              <div className="page-scroll min-h-0 flex-1 px-6 pb-8 pt-8 md:overflow-y-auto md:pb-6 md:pl-10 md:pr-14 md:pt-14">
                 {right}
               </div>
               {rightFooter ? (

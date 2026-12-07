@@ -31,19 +31,17 @@ export function ProjectBook({ project }: { project: Project }) {
   const plates = loadPlates(project.plates);
 
   const tabs: BookTab[] = [];
-  if (hasText(project.problem) || hasText(project.hardest)) {
+  if (hasText(project.problem)) {
+    tabs.push({ id: "story", label: "Story", content: <Prose text={project.problem} dropCap /> });
+  }
+  if (hasText(project.hardest)) {
     tabs.push({
-      id: "story",
-      label: "Story",
+      id: "challenge",
+      label: "Challenge",
       content: (
         <div>
-          <Prose text={project.problem} dropCap />
-          {hasText(project.hardest) ? (
-            <>
-              <SmallHeading>The hardest part</SmallHeading>
-              <Prose text={project.hardest} />
-            </>
-          ) : null}
+          <SmallHeading>The hardest part</SmallHeading>
+          <Prose text={project.hardest} />
         </div>
       ),
     });

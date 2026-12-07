@@ -17,7 +17,7 @@ export function AuthorBook() {
   const awards = (achievements?.items ?? []).filter((a) => hasText(a.event) || hasText(a.project));
 
   const tabs: BookTab[] = [];
-  if (bio.length > 0 || beyond.length > 0) {
+  if (bio.length > 0) {
     tabs.push({
       id: "story",
       label: "Story",
@@ -26,18 +26,24 @@ export function AuthorBook() {
           {bio.map((paragraph, i) => (
             <Prose key={paragraph} text={paragraph} dropCap={i === 0} />
           ))}
-          {beyond.length > 0 ? (
-            <div>
-              <SmallHeading>Beyond code</SmallHeading>
-              <ul className="flex flex-col gap-2">
-                {beyond.map((line) => (
-                  <li key={line} className="font-serif text-base leading-relaxed text-charcoal">
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+        </div>
+      ),
+    });
+  }
+  if (beyond.length > 0) {
+    tabs.push({
+      id: "beyond",
+      label: "Beyond",
+      content: (
+        <div>
+          <SmallHeading>Beyond code</SmallHeading>
+          <ul className="flex flex-col gap-2">
+            {beyond.map((line) => (
+              <li key={line} className="font-serif text-sm leading-relaxed text-charcoal">
+                {line}
+              </li>
+            ))}
+          </ul>
         </div>
       ),
     });
@@ -50,8 +56,8 @@ export function AuthorBook() {
         <ol className="flex flex-col divide-y divide-charcoal/15">
           {experience.map((job) => (
             <li key={`${job.org}-${job.period}`} className="py-3 first:pt-0">
-              <h3 className="font-serif text-lg font-bold text-charcoal">{job.org}</h3>
-              <p className="font-serif text-base text-charcoal">{job.role}</p>
+              <h3 className="font-serif text-base font-bold text-charcoal">{job.org}</h3>
+              <p className="font-serif text-sm text-charcoal">{job.role}</p>
               <p className="font-mono text-xs tracking-[0.15em] text-ink-muted">
                 {[job.period, job.place].filter(hasText).join(" \u00B7 ")}
               </p>
@@ -95,8 +101,8 @@ export function AuthorBook() {
           {awards.map((a) => (
             <li key={`${a.event}-${a.project}`} className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
               <div>
-                <h3 className="font-serif text-base font-bold text-charcoal">{a.event}</h3>
-                <p className="font-serif text-base italic text-charcoal/90">
+                <h3 className="font-serif text-sm font-bold text-charcoal">{a.event}</h3>
+                <p className="font-serif text-sm italic text-charcoal/90">
                   {[a.project, a.result].filter(hasText).join(" \u2014 ")}
                 </p>
               </div>
@@ -120,17 +126,17 @@ export function AuthorBook() {
           <RunningLabel>Reference</RunningLabel>
           <BookTitle id={TITLE_ID} title={site.name} />
           {hasText(author.headline) ? (
-            <p className="mb-2 text-pretty font-serif text-lg italic leading-relaxed text-charcoal/90">
+            <p className="mb-2 text-pretty font-serif text-base italic leading-relaxed text-charcoal/90">
               {author.headline}
             </p>
           ) : null}
-          <p className="mb-6 font-serif text-base text-ink-muted">Also known as {alias}</p>
+          <p className="mb-4 font-serif text-sm text-ink-muted">Also known as {alias}</p>
 
           {hasText(education?.school) ? (
             <div className="mb-6 border-y border-charcoal/15 py-3">
               <h2 className="mb-1 font-mono text-xs uppercase tracking-[0.25em] text-ink-muted">Education</h2>
-              <p className="font-serif text-base font-bold text-charcoal">{education.school}</p>
-              <p className="font-serif text-base text-charcoal">
+              <p className="font-serif text-sm font-bold text-charcoal">{education.school}</p>
+              <p className="font-serif text-sm text-charcoal">
                 {[education.degree, education.years, education.current].filter(hasText).join(" \u00B7 ")}
               </p>
             </div>
