@@ -6,43 +6,99 @@
   :root {
     --background: 222 47% 3%;
     --foreground: 42 45% 85%;
-    --card: 222 40% 6%;
-    --card-foreground: 42 45% 85%;
-    --popover: 222 40% 6%;
-    --popover-foreground: 42 45% 85%;
-    --primary: 185 80% 55%;
-    --primary-foreground: 222 47% 3%;
-    --secondary: 222 30% 12%;
-    --secondary-foreground: 42 45% 75%;
     --muted: 222 30% 10%;
-    --muted-foreground: 222 15% 45%;
-    --accent: 42 55% 65%;
-    --accent-foreground: 222 47% 3%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    /* Raised from 45% lightness so small labels pass 4.5:1 on the background */
+    --muted-foreground: 222 14% 64%;
     --border: 222 25% 14%;
-    --input: 222 25% 14%;
-    --ring: 185 80% 55%;
+    --ring: 43 80% 55%;
     --radius: 0.5rem;
     --parchment: 39 45% 69%;
     --parchment-light: 39 50% 82%;
     --charcoal: 0 0% 10%;
+    /* Darker ink for secondary text on parchment (replaces low-opacity grey) */
+    --ink-muted: 30 22% 22%;
     --gold: 43 80% 55%;
     --cyan-glow: 185 80% 55%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--gold));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* One shared grain texture, so every spine and page reuses the same cached image */
+  .paper-grain {
+    background-image: url("/textures/grain.svg");
+    background-repeat: repeat;
+    background-size: 160px 160px;
+  }
+
+  .page-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--charcoal) / 0.25) transparent;
+  }
+
+  @media (min-width: 768px) {
+    .page-scroll {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+    }
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-playfair-display), Georgia, serif;
+    font-size: 3.1em;
+    line-height: 0.85;
+    font-weight: 700;
+    padding: 0.08em 0.1em 0 0;
+    color: hsl(var(--charcoal));
+  }
+
+  /* Bookmark ribbon: a notched tail at the bottom of each tab */
+  .ribbon {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
+  }
+
+  .sepia-plate {
+    filter: sepia(0.22) saturate(0.92);
+    transition: filter 0.3s ease;
+  }
+  .group:hover .sepia-plate,
+  .group:focus-visible .sepia-plate {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
