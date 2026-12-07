@@ -17,9 +17,25 @@
       "Alongside my own projects I lead technical teams and help grow developer communities in Ethiopia."
     ],
     "beyondCode": [
-      "I write from time to time about what I learn while building."
+      "I write from time to time about what I learn while building, from hackathon strategy to the slower work of figuring out who I am."
     ],
-    "credit": "This site is built with Next.js, Tailwind CSS and Framer Motion."
+    "credit": "This site is built with Next.js, Tailwind CSS and Framer Motion.",
+    "writings": [
+      {
+        "title": "How I Ideate for Hackathons",
+        "href": "https://meseret-birhanu.vercel.app/posts/how-i-ideate-for-hackathons",
+        "note": "Research the judges, read the rules for what they do not say, and make sure the idea stands without extra features."
+      },
+      {
+        "title": "Self Discovery",
+        "href": "https://meseret-birhanu.vercel.app/posts/self-discovery",
+        "note": "On questioning, experimenting on yourself, and becoming someone else’s inspiration while still figuring things out."
+      }
+    ],
+    "empoweringWomen": [
+      "I love empowering women in tech. Not long ago I was the one wondering whether this field had room for me, and the people who answered my questions changed my path.",
+      "So I try to be that person for others: through Sisterhood Squad, Dev3pack Ethiopia and Athena Nexus I help women and students take their first steps into code, Web3 and AI, share what I learn openly, and show that you can build, compete and win while still learning."
+    ]
   },
   "education": {
     "school": "Addis Ababa University",
@@ -433,11 +449,11 @@
         "Express",
         "PostgreSQL"
       ],
-      "problem": "Many small shop owners in Ethiopia still track sales, expenses and customer debts in paper notebooks that get lost or hard to read. Hisab-Mezgeb replaces the notebook with a simple app in Amharic and English that records daily income and expenses, keeps each customer's balance, and installs on a phone like a native app.",
+      "problem": "Many small shop owners in Ethiopia still track sales, expenses and customer debts in paper notebooks that get lost or hard to read. Hisab-Mezgeb replaces the notebook with a simple app in Amharic, Tigrigna and English that records daily income and expenses, keeps each customer's balance, and installs on a phone like a native app.",
       "highlights": [
         "Records daily income and expenses.",
         "Tracks each customer's debts and payments.",
-        "Works in Amharic and English.",
+        "Works in Amharic, Tigrigna and English.",
         "Installs like an app, so it opens without a web link."
       ],
       "hardest": "Making it usable for people with very different technical experience, including older users. I removed features, kept screens simple and focused on everyday tasks.",
@@ -457,7 +473,7 @@
       "plates": [
         {
           "src": "hisab-mezgeb.png",
-          "alt": "Hisab-Mezgeb mobile entry screen in Tigrinya for recording an amount, date and note",
+          "alt": "Hisab-Mezgeb mobile entry screen in Tigrigna for recording an amount, date and note",
           "caption": "Mobile entry screen"
         }
       ]

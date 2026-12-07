@@ -30,7 +30,12 @@ function isTypingTarget(target: EventTarget | null) {
   );
 }
 
-export function BookDialog({
+/* Keyed by book so each volume mounts fresh and plays its own grab animation. */
+export function BookDialog(props: BookDialogProps) {
+  return <BookDialogInner key={props.spineHref} {...props} />;
+}
+
+function BookDialogInner({
   titleId,
   spineHref,
   volumeLabel,
@@ -45,7 +50,16 @@ export function BookDialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   const [entry] = useState<FlipDirection | "open">(() => takePendingFlip() ?? "open");
   const [closing, setClosing] = useState(false);
+  const [shelving, setShelving] = useState<FlipDirection | null>(null);
   const leaving = useRef(false);
+  const pendingHref = useRef<string | null>(null);
+
+  const finishShelving = useCallback(() => {
+    const href = pendingHref.current;
+    if (!href) return;
+    pendingHref.current = null;
+    router.push(href, { scroll: false });
+  }, [router]);
 
   const close = useCallback(() => {
     if (leaving.current) return;
@@ -59,9 +73,16 @@ export function BookDialog({
       if (!target || leaving.current) return;
       leaving.current = true;
       setPendingFlip(direction);
-      router.push(target.href, { scroll: false });
+      pendingHref.current = target.href;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishShelving();
+        return;
+      }
+      router.prefetch(target.href);
+      setShelving(direction);
+      window.setTimeout(finishShelving, 450);
     },
-    [next, prev, router],
+    [next, prev, router, finishShelving],
   );
 
   /* Lock the shelf behind the book and move focus to the title. */
@@ -115,7 +136,14 @@ export function BookDialog({
   }, [close, go]);
 
   const entryAnimation =
-    entry === "next" ? "animate-flip-next" : entry === "prev" ? "animate-flip-prev" : "animate-book-open";
+    entry === "next" ? "animate-grab-next" : entry === "prev" ? "animate-grab-prev" : "animate-book-open";
+  const motionClass = closing
+    ? "animate-book-close"
+    : shelving === "next"
+      ? "animate-shelve-next"
+      : shelving === "prev"
+        ? "animate-shelve-prev"
+        : entryAnimation;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center md:p-6">
@@ -133,11 +161,11 @@ export function BookDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         onAnimationEnd={(e) => {
-          if (closing && e.target === e.currentTarget) router.push("/", { scroll: false });
+          if (e.target !== e.currentTarget) return;
+          if (closing) router.push("/", { scroll: false });
+          else if (shelving) finishShelving();
         }}
-        className={`relative flex h-full w-full flex-col overflow-y-auto bg-parchment text-charcoal shadow-[0_25px_60px_-12px_rgba(0,0,0,0.7)] md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] md:overflow-hidden md:rounded-sm ${
-          closing ? "animate-book-close" : entryAnimation
-        }`}
+        className={`relative flex h-full w-full flex-col overflow-y-auto bg-parchment text-charcoal shadow-[0_25px_60px_-12px_rgba(0,0,0,0.7)] md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] md:overflow-hidden md:rounded-sm ${motionClass}`}
         style={{
           backgroundImage:
             "linear-gradient(135deg, hsl(39 45% 75%) 0%, hsl(39 40% 68%) 50%, hsl(39 38% 64%) 100%)",

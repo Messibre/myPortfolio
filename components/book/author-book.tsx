@@ -13,6 +13,8 @@ export function AuthorBook() {
   const alias = seo.alternateNames?.find((n) => /messibre/i.test(n)) ?? "MessiBre";
   const bio = nonEmpty(author.bio);
   const beyond = nonEmpty(author.beyondCode);
+  const women = nonEmpty(author.empoweringWomen ?? []);
+  const writings = (author.writings ?? []).filter((w) => hasText(w.title) && hasText(w.href));
   const skillGroups = Object.entries(skills ?? {}).filter(([, list]) => nonEmpty(list).length > 0);
   const awards = (achievements?.items ?? []).filter((a) => hasText(a.event) || hasText(a.project));
 
@@ -30,20 +32,52 @@ export function AuthorBook() {
       ),
     });
   }
-  if (beyond.length > 0) {
+  if (beyond.length > 0 || women.length > 0 || writings.length > 0) {
     tabs.push({
       id: "beyond",
       label: "Beyond",
       content: (
-        <div>
-          <SmallHeading>Beyond code</SmallHeading>
-          <ul className="flex flex-col gap-2">
-            {beyond.map((line) => (
-              <li key={line} className="font-serif text-sm leading-relaxed text-charcoal">
-                {line}
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-col gap-6">
+          {women.length > 0 ? (
+            <section>
+              <SmallHeading>Empowering women</SmallHeading>
+              <div className="flex flex-col gap-3">
+                {women.map((paragraph) => (
+                  <p key={paragraph} className="font-serif text-sm leading-relaxed text-charcoal">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {beyond.length > 0 || writings.length > 0 ? (
+            <section>
+              <SmallHeading>Writings</SmallHeading>
+              {beyond.map((line) => (
+                <p key={line} className="mb-3 font-serif text-sm leading-relaxed text-charcoal">
+                  {line}
+                </p>
+              ))}
+              <ul className="flex flex-col divide-y divide-charcoal/15">
+                {writings.map((post) => (
+                  <li key={post.href} className="py-3 first:pt-0">
+                    <a
+                      href={post.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-serif text-base font-bold text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                    >
+                      {post.title}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {hasText(post.note) ? (
+                      <p className="mt-1 font-serif text-sm italic leading-relaxed text-ink-muted">{post.note}</p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
       ),
     });

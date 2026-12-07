@@ -102,6 +102,8 @@ export interface Portfolio {
     headline: string;
     bio: string[];
     beyondCode: string[];
+    writings?: { title: string; href: string; note?: string }[];
+    empoweringWomen?: string[];
     credit: string;
   };
   education: { school: string; degree: string; years: string; current: string };
@@ -149,7 +151,7 @@ export function visiblePlates(plates: Plate[] | undefined): Plate[] {
 }
 
 export function hasTopAward(stats: Stat[] | undefined): boolean {
-  return (stats ?? []).some((s) => s.kind === "award" && s.value.trim() === "1st");
+  return (stats ?? []).some((s) => s.kind === "award" && hasText(s.value));
 }
 
 export function firstSentence(text: string): string {

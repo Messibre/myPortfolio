@@ -48,6 +48,24 @@ const config: Config = {
           from: { opacity: "0", transform: "perspective(1400px) rotateY(14deg)", transformOrigin: "right center" },
           to: { opacity: "1", transform: "none", transformOrigin: "right center" },
         },
+        "shelve-next": {
+          from: { opacity: "1", transform: "none" },
+          to: { opacity: "0", transform: "perspective(1400px) translate(-12%, 6%) rotateY(18deg) scale(0.86)" },
+        },
+        "shelve-prev": {
+          from: { opacity: "1", transform: "none" },
+          to: { opacity: "0", transform: "perspective(1400px) translate(12%, 6%) rotateY(-18deg) scale(0.86)" },
+        },
+        "grab-next": {
+          "0%": { opacity: "0", transform: "perspective(1400px) translate(14%, 8%) rotateY(-20deg) scale(0.86)" },
+          "60%": { opacity: "1" },
+          "100%": { opacity: "1", transform: "none" },
+        },
+        "grab-prev": {
+          "0%": { opacity: "0", transform: "perspective(1400px) translate(-14%, 8%) rotateY(20deg) scale(0.86)" },
+          "60%": { opacity: "1" },
+          "100%": { opacity: "1", transform: "none" },
+        },
         "book-close": {
           from: { opacity: "1", transform: "none" },
           to: { opacity: "0", transform: "scale(0.97)" },
@@ -62,6 +80,10 @@ const config: Config = {
         "flip-next": "flip-next 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
         "flip-prev": "flip-prev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
         "book-close": "book-close 0.22s ease-in both",
+        "shelve-next": "shelve-next 0.32s cubic-bezier(0.55, 0, 0.75, 0.2) both",
+        "shelve-prev": "shelve-prev 0.32s cubic-bezier(0.55, 0, 0.75, 0.2) both",
+        "grab-next": "grab-next 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "grab-prev": "grab-prev 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
         "fade-in": "fade-in 0.3s ease-out both",
       },
     },

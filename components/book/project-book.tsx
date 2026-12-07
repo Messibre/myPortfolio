@@ -72,7 +72,7 @@ export function ProjectBook({ project }: { project: Project }) {
               ["Year", project.year],
               ["Role", project.role],
               ["Team", project.team],
-              ["Status", project.status],
+              ...(project.shelf === "web3" ? ([["Status", project.status]] as [string, string][]) : []),
             ]}
           />
           <Tags items={project.stack} />
