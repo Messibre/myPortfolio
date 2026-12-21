@@ -26,6 +26,7 @@ export function BookSpine({
 }: SpineProps) {
   const height = variant === "leather" ? 284 : HEIGHTS[index % HEIGHTS.length];
   const isLeather = variant === "leather";
+  const tooltipId = `spine-tip-${href.replace(/[^a-z0-9]+/gi, "-")}`;
 
   const body = isLeather
     ? "bg-[hsl(222_30%_13%)] border border-gold/40 text-gold"
@@ -39,11 +40,24 @@ export function BookSpine({
       scroll={false}
       data-spine={href}
       aria-label={`Open ${title}: ${description}`}
+      aria-describedby={hasText(description) ? tooltipId : undefined}
       style={{ "--spine-h": `${height}px` } as React.CSSProperties}
       className={`group relative block h-[calc(var(--spine-h)*0.72)] shrink-0 rounded-sm transition-transform duration-300 ease-out hover:-translate-y-3 focus-visible:-translate-y-3 md:h-[var(--spine-h)] ${
         isLeather ? "w-11 md:w-12" : "w-12 md:w-[58px]"
       }`}
     >
+      {hasText(description) ? (
+        <span
+          id={tooltipId}
+          role="tooltip"
+          className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-3 hidden w-[220px] -translate-x-1/2 rounded border border-muted-foreground/30 bg-background px-3 py-2 text-left opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:[@media(hover:hover)]:block"
+        >
+          <span className="block font-serif text-sm font-bold text-parchment">{title}</span>
+          <span className="line-clamp-2 block font-serif text-xs leading-relaxed text-parchment/80">
+            {description}
+          </span>
+        </span>
+      ) : null}
       <span
         className={`relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-sm py-3 shadow-[4px_6px_16px_-2px_rgba(0,0,0,0.6)] transition-shadow duration-300 group-hover:shadow-[4px_8px_24px_-2px_rgba(0,0,0,0.7),0_0_20px_-6px_hsl(var(--cyan-glow)/0.35)] md:py-4 ${body}`}
       >

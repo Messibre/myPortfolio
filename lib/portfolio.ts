@@ -32,6 +32,8 @@ export interface Project {
   chain?: string;
   title: string;
   pitch: string;
+  summary: string;
+  badges?: string[];
   status: string;
   year: number | string;
   role: string;
@@ -101,6 +103,9 @@ export interface Portfolio {
   author: {
     headline: string;
     bio: string[];
+    summary?: string[];
+    topSkills?: string[];
+    recognition?: string;
     beyondCode: string[];
     writings?: { title: string; href: string; note?: string }[];
     empoweringWomen?: string[];
@@ -219,44 +224,38 @@ export interface Neighbour {
   title: string;
 }
 
-export interface ShelfPosition {
-  index: number;
-  total: number;
+export interface LibraryPosition {
+  volumeLabel: string;
   prev?: Neighbour;
   next?: Neighbour;
 }
 
-const AUTHOR_BOOK: Neighbour = { href: "/author", title: "The Author" };
-/** The Method closes the Web3 shelf, so it is the last volume in that sequence. */
-const METHOD_BOOK: Neighbour = { href: "/method", title: "The Method" };
+export const AUTHOR_BOOK: Neighbour = { href: "/author", title: "About Me" };
+export const METHOD_BOOK: Neighbour = { href: "/method", title: "How I Work" };
 
-function shelfSequence(shelf: ShelfId): Neighbour[] {
-  const items = (shelf === "community" ? getShelf("community") : getShelf(shelf)) as {
-    slug: string;
-    title: string;
-  }[];
-  const books = items.map((item) => ({ href: bookHref(shelf, item.slug), title: item.title }));
-  return shelf === "web3" ? [...books, METHOD_BOOK] : books;
+/** Reading order of the whole library: left to right, shelf by shelf, as on the homepage. */
+export function getLibraryOrder(): Neighbour[] {
+  const toBooks = (shelf: ShelfId, items: { slug: string; title: string }[]) =>
+    items.map((item) => ({ href: bookHref(shelf, item.slug), title: item.title }));
+  return [
+    AUTHOR_BOOK,
+    ...toBooks("works", getShelf("works")),
+    ...toBooks("web3", getShelf("web3")),
+    METHOD_BOOK,
+    ...toBooks("community", getShelf("community")),
+  ];
 }
 
-function positionIn(sequence: Neighbour[], href: string): ShelfPosition {
-  const index = sequence.findIndex((book) => book.href === href);
+/** Previous and next wrap around, so no volume is a dead end. */
+export function getLibraryPosition(href: string): LibraryPosition {
+  const order = getLibraryOrder();
+  const total = order.length;
+  const index = Math.max(0, order.findIndex((book) => book.href === href));
   return {
-    index,
-    total: sequence.length,
-    prev: sequence[index - 1],
-    next: sequence[index + 1],
+    volumeLabel: `Vol. ${toRoman(index + 1)} / ${toRoman(total)}`,
+    prev: total > 1 ? order[(index - 1 + total) % total] : undefined,
+    next: total > 1 ? order[(index + 1) % total] : undefined,
   };
-}
-
-export function getShelfPosition(shelf: ShelfId, slug: string): ShelfPosition {
-  return positionIn(shelfSequence(shelf), bookHref(shelf, slug));
-}
-
-export function getReferencePosition(href: "/author" | "/method"): ShelfPosition {
-  return href === "/method"
-    ? positionIn(shelfSequence("web3"), href)
-    : positionIn([AUTHOR_BOOK], href);
 }
 
 /* ── Derived facts ────────────────────────────────────────── */
@@ -265,8 +264,14 @@ export function getCurrentEmployer(): Experience | undefined {
   return (portfolio.experience ?? []).find((e) => /present/i.test(e.period));
 }
 
+/** Short text for meta descriptions: the book summary, falling back to the pitch. */
 export function projectDescription(project: Project): string {
-  return [project.pitch, firstSentence(project.problem)].filter(hasText).join(" ");
+  return hasText(project.summary) ? project.summary : project.pitch;
+}
+
+/** Long text for structured data: the full problem statement and highlights. */
+export function projectLongDescription(project: Project): string {
+  return [project.problem, ...nonEmpty(project.highlights)].filter(hasText).join(" ");
 }
 
 export interface SiteUrl {
@@ -281,7 +286,7 @@ export function getAllUrls(): SiteUrl[] {
     { path: "/", title: site.title, description: site.description },
     {
       path: "/author",
-      title: "The Author",
+      title: "About Me",
       description: `About ${site.name}: ${author.headline}.`,
     },
     {

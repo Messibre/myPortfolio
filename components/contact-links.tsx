@@ -58,9 +58,15 @@ export function ContactLinks({ tone = "night" }: { tone?: "night" | "paper" }) {
           <a
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={`flex h-11 w-11 items-center justify-center rounded transition-colors ${linkClass}`}
+            className={`group relative flex h-11 w-11 items-center justify-center rounded transition-colors ${linkClass}`}
           >
             <Icon className="h-[18px] w-[18px]" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1 -translate-x-1/2 whitespace-nowrap rounded border border-muted-foreground/30 bg-background px-2 py-1 font-mono text-xs text-parchment opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              {label}
+            </span>
             <span className="sr-only">
               {label}
               {external ? " (opens in a new tab)" : ""}

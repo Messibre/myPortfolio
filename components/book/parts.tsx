@@ -1,21 +1,13 @@
-import { hasText, nonEmpty, visibleStats, type Stat } from "@/lib/portfolio";
+import { BookOpen, ExternalLink } from "lucide-react";
+import { hasText, nonEmpty } from "@/lib/portfolio";
 
-export function RunningLabel({ children, tag }: { children: React.ReactNode; tag?: string }) {
-  return (
-    <div className="mb-4 flex flex-wrap items-center gap-3">
-      <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink-muted">{children}</p>
-      {hasText(tag) ? (
-        <span className="rounded-sm border border-charcoal/30 px-2 py-0.5 font-mono text-xs text-charcoal">
-          {tag}
-        </span>
-      ) : null}
-    </div>
-  );
+export function RunningLabel({ children }: { children: React.ReactNode }) {
+  return <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink-muted">{children}</p>;
 }
 
-export function BookTitle({ id, title, volume }: { id: string; title: string; volume?: string }) {
+export function BookTitle({ id, title }: { id: string; title: string }) {
   return (
-    <div className="mb-3">
+    <div className="mb-4">
       <h1
         id={id}
         tabIndex={-1}
@@ -23,36 +15,44 @@ export function BookTitle({ id, title, volume }: { id: string; title: string; vo
       >
         {title}
       </h1>
-      {volume ? <p className="mt-1 font-mono text-xs tracking-[0.2em] text-ink-muted">{volume}</p> : null}
+      <span className="mt-3 block h-px w-[60px] bg-charcoal/40" aria-hidden="true" />
     </div>
   );
 }
 
-export function Pitch({ children }: { children: string }) {
-  if (!hasText(children)) return null;
-  return <p className="mb-4 text-pretty font-serif text-base italic leading-relaxed text-charcoal/90">{children}</p>;
-}
-
-export function MetaRows({ rows }: { rows: [string, string | number | undefined][] }) {
-  const visible = rows.filter(([, value]) => hasText(value));
-  if (visible.length === 0) return null;
+export function OrnamentDivider() {
   return (
-    <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-y border-charcoal/15 py-2.5">
-      {visible.map(([label, value]) => (
-        <div key={label} className="contents">
-          <dt className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">{label}</dt>
-          <dd className="font-serif text-sm text-charcoal">{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="my-5 flex items-center gap-3" aria-hidden="true">
+      <span className="h-px flex-1 bg-charcoal/20" />
+      <span className="h-1.5 w-1.5 rotate-45 border border-charcoal/45" />
+      <span className="h-px flex-1 bg-charcoal/20" />
+    </div>
   );
 }
 
-export function Tags({ items }: { items: string[] }) {
-  const list = nonEmpty(items);
+export function AwardPills({ badges }: { badges?: string[] }) {
+  const list = nonEmpty(badges);
   if (list.length === 0) return null;
   return (
-    <ul className="mb-5 flex flex-wrap gap-1.5" aria-label="Stack">
+    <ul className="mb-6 flex flex-wrap gap-2" aria-label="Awards">
+      {list.map((badge) => (
+        <li
+          key={badge}
+          className="flex items-center gap-1.5 rounded-full border border-gold px-3 py-1 font-mono text-[11px] uppercase leading-tight tracking-[0.12em] text-charcoal"
+        >
+          <BookOpen className="h-3 w-3 shrink-0" aria-hidden="true" />
+          {badge}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: number; label?: string }) {
+  const list = nonEmpty(items).slice(0, max);
+  if (list.length === 0) return null;
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label={label}>
       {list.map((item) => (
         <li
           key={item}
@@ -65,65 +65,26 @@ export function Tags({ items }: { items: string[] }) {
   );
 }
 
-export function Stats({ stats }: { stats: Stat[] }) {
-  const list = visibleStats(stats);
-  if (list.length === 0) return null;
-  return (
-    <dl className="grid grid-cols-3 gap-4">
-      {list.map((stat) => (
-        <div key={`${stat.label}-${stat.value}`} className="flex flex-col-reverse gap-1">
-          <dt className="font-mono text-xs uppercase leading-snug tracking-[0.12em] text-ink-muted">
-            {stat.label}
-            {stat.kind === "simulated" || stat.kind === "testnet" ? (
-              <span className="ml-1 font-serif normal-case italic tracking-normal">({stat.kind})</span>
-            ) : null}
-          </dt>
-          <dd className="font-serif text-xl font-bold leading-none text-charcoal md:text-2xl">{stat.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export function Prose({ text, dropCap = false }: { text: string; dropCap?: boolean }) {
+export function Prose({ text, dropCap = false, large = false }: { text: string; dropCap?: boolean; large?: boolean }) {
   if (!hasText(text)) return null;
   return (
-    <p className={`font-serif text-sm leading-relaxed text-charcoal md:text-[15px] ${dropCap ? "drop-cap" : ""}`}>
+    <p
+      className={`text-pretty font-serif leading-relaxed text-charcoal ${large ? "text-lg md:text-xl" : "text-base"} ${
+        dropCap ? "drop-cap" : ""
+      }`}
+    >
       {text}
     </p>
   );
 }
 
-export function SmallHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mb-2 mt-4 font-mono text-xs uppercase tracking-[0.25em] text-ink-muted">{children}</h2>
-  );
-}
-
-export function NumberedList({ items }: { items: string[] }) {
-  const list = nonEmpty(items);
-  if (list.length === 0) return null;
-  return (
-    <ol className="flex flex-col gap-2">
-      {list.map((item, i) => (
-        <li key={item} className="flex gap-3">
-          <span className="mt-0.5 w-5 shrink-0 font-mono text-xs text-ink-muted" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="font-serif text-sm leading-relaxed text-charcoal">{item}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export interface BookLink {
   label: string;
-  href: string;
+  href: string | undefined;
 }
 
 export function LinkButtons({ links }: { links: BookLink[] }) {
-  const list = links.filter((l) => hasText(l.href));
+  const list = links.filter((l): l is { label: string; href: string } => hasText(l.href));
   if (list.length === 0) return null;
   return (
     <ul className="flex flex-wrap gap-2 border-t border-charcoal/15 pt-3">
@@ -133,9 +94,10 @@ export function LinkButtons({ links }: { links: BookLink[] }) {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center rounded border border-charcoal/30 px-4 font-mono text-xs uppercase tracking-[0.2em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light"
+            className="flex min-h-11 items-center gap-2 rounded border border-charcoal/30 px-4 font-mono text-xs uppercase tracking-[0.18em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light"
           >
             {link.label}
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

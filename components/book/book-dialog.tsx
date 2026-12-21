@@ -25,8 +25,7 @@ function isTypingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
   return (
     target.isContentEditable ||
-    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) ||
-    target.getAttribute("role") === "tab"
+    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
   );
 }
 
@@ -147,6 +146,14 @@ function BookDialogInner({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center md:p-6">
+      <svg className="absolute h-0 w-0" aria-hidden="true">
+        <defs>
+          <clipPath id="deckle-edge" clipPathUnits="objectBoundingBox">
+            <path d="M 0.003,0.006 C 0.02,0.003 0.05,0.008 0.08,0.004 C 0.12,0.001 0.16,0.007 0.20,0.003 C 0.25,0.000 0.30,0.006 0.35,0.003 C 0.40,0.001 0.45,0.005 0.50,0.002 C 0.55,0.000 0.60,0.006 0.65,0.003 C 0.70,0.001 0.75,0.005 0.80,0.002 C 0.85,0.000 0.90,0.007 0.95,0.004 C 0.97,0.002 0.99,0.005 0.997,0.006 C 0.999,0.03 0.995,0.06 0.998,0.10 C 1.000,0.15 0.996,0.20 0.999,0.25 C 1.001,0.30 0.997,0.35 0.999,0.40 C 1.001,0.45 0.996,0.50 0.999,0.55 C 1.001,0.60 0.997,0.65 0.999,0.70 C 1.001,0.75 0.996,0.80 0.998,0.85 C 1.000,0.90 0.997,0.95 0.998,0.994 C 0.97,0.997 0.95,0.993 0.92,0.996 C 0.88,0.999 0.84,0.994 0.80,0.997 C 0.75,1.000 0.70,0.994 0.65,0.997 C 0.60,0.999 0.55,0.995 0.50,0.998 C 0.45,1.000 0.40,0.994 0.35,0.997 C 0.30,0.999 0.25,0.995 0.20,0.997 C 0.15,1.000 0.10,0.994 0.05,0.997 C 0.03,0.999 0.01,0.995 0.003,0.994 C 0.001,0.95 0.005,0.90 0.002,0.85 C 0.000,0.80 0.004,0.75 0.001,0.70 C -0.001,0.65 0.003,0.60 0.001,0.55 C -0.001,0.50 0.004,0.45 0.001,0.40 C -0.001,0.35 0.003,0.30 0.001,0.25 C -0.001,0.20 0.004,0.15 0.002,0.10 C 0.000,0.06 0.004,0.03 0.003,0.006 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       <div
         className={`absolute inset-0 bg-background/85 backdrop-blur-sm transition-opacity duration-200 ${
           closing ? "opacity-0" : entry === "open" ? "animate-fade-in" : ""
@@ -155,23 +162,29 @@ function BookDialogInner({
         aria-hidden="true"
       />
 
+      {/* The clip path also clips shadows, so the shadow lives on this wrapper. */}
       <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
         onAnimationEnd={(e) => {
           if (e.target !== e.currentTarget) return;
           if (closing) router.push("/", { scroll: false });
           else if (shelving) finishShelving();
         }}
-        className={`relative flex h-full w-full flex-col overflow-y-auto bg-parchment text-charcoal shadow-[0_25px_60px_-12px_rgba(0,0,0,0.7)] md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] md:overflow-hidden md:rounded-sm ${motionClass}`}
+        className={`relative h-full w-full md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] ${motionClass}`}
+        style={{ filter: "drop-shadow(0 25px 30px rgba(0,0,0,0.55))" }}
+      >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative flex h-full w-full flex-col overflow-y-auto bg-parchment text-charcoal md:overflow-hidden"
         style={{
+          clipPath: "url(#deckle-edge)",
           backgroundImage:
-            "linear-gradient(135deg, hsl(39 45% 75%) 0%, hsl(39 40% 68%) 50%, hsl(39 38% 64%) 100%)",
+            "linear-gradient(135deg, hsl(39 45% 74%) 0%, hsl(39 40% 66%) 50%, hsl(39 38% 62%) 100%)",
         }}
       >
-        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
+        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true" />
 
         {/* Close */}
         <div className="sticky top-0 z-30 flex justify-end bg-parchment/90 px-4 py-3 md:absolute md:right-3 md:top-3 md:bg-transparent md:p-0">
@@ -195,10 +208,10 @@ function BookDialogInner({
           <div className="relative z-10 flex flex-none flex-col md:min-h-0 md:flex-1 md:flex-row">
             {/* Binding fold */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-12 -translate-x-1/2 md:block"
+              className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-10 -translate-x-1/2 md:block"
               style={{
                 background:
-                  "linear-gradient(to right, transparent, rgba(0,0,0,0.07) 30%, rgba(0,0,0,0.17) 50%, rgba(0,0,0,0.07) 70%, transparent)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 20%, rgba(0,0,0,0.14) 40%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.14) 60%, rgba(0,0,0,0.06) 80%, transparent 100%)",
               }}
               aria-hidden="true"
             />
@@ -257,7 +270,7 @@ function BookDialogInner({
             <span className="max-w-[9rem] truncate md:max-w-none">{prev?.title ?? "Previous"}</span>
           </button>
           {volumeLabel ? (
-            <span className="font-mono text-xs tracking-[0.2em] text-ink-muted">{volumeLabel}</span>
+            <span className="whitespace-nowrap font-mono text-xs tracking-[0.2em] text-ink-muted">{volumeLabel}</span>
           ) : null}
           <button
             type="button"
@@ -270,6 +283,7 @@ function BookDialogInner({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </nav>
+      </div>
       </div>
     </div>
   );
