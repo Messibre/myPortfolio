@@ -35,7 +35,24 @@
     "empoweringWomen": [
       "I love empowering women in tech. Not long ago I was the one wondering whether this field had room for me, and the people who answered my questions changed my path.",
       "So I try to be that person for others: through Sisterhood Squad, Dev3pack Ethiopia and Athena Nexus I help women and students take their first steps into code, Web3 and AI, share what I learn openly, and show that you can build, compete and win while still learning."
-    ]
+    ],
+    "summary": [
+      "I build web products with Next.js and the MERN and PERN stacks, and I write smart contracts on Cardano, Solana and Ethereum.",
+      "I like to finish what I start and ask questions early instead of guessing. Alongside my projects I help grow developer communities in Ethiopia and write about what I learn."
+    ],
+    "topSkills": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "MongoDB",
+      "Python",
+      "Solidity",
+      "Aiken",
+      "Rust"
+    ],
+    "recognition": "6 podium finishes in 10 hackathons, 2 of them global"
   },
   "education": {
     "school": "Addis Ababa University",
@@ -225,6 +242,10 @@
           "alt": "WorkSim landing page with the headline \"Your first job before you get your first job.\"",
           "caption": "Landing page"
         }
+      ],
+      "summary": "A practice workplace for new developers. Connect GitHub, get a starter repository and real tickets, ship each one as a pull request, and receive AI review plus a final score that can earn a certificate.",
+      "badges": [
+        "2nd place · Stark Hackathon"
       ]
     },
     {
@@ -277,6 +298,11 @@
           "alt": "PersonaAI landing page: \"Create a stunning portfolio that gets you noticed\", with the step-by-step builder below",
           "caption": "Landing page"
         }
+      ],
+      "summary": "Give it a GitHub username, a PDF resume and an optional Notion page, and it builds a complete, mobile-ready portfolio website in seconds, streaming the page as it is generated.",
+      "badges": [
+        "Global winner · Vercel Zero to Agent",
+        "1st place · Break the Pattern"
       ]
     },
     {
@@ -321,6 +347,10 @@
           "alt": "Campaign Kit Studio landing page in black and gold: \"Your Marketing Campaign Kit\"",
           "caption": "Landing page"
         }
+      ],
+      "summary": "Turn one campaign brief into a landing page, an email sequence and social posts that all share the same message and tone.",
+      "badges": [
+        "Global winner · Vercel Prompt to Production"
       ]
     },
     {
@@ -378,7 +408,9 @@
           "alt": "Athena Nexus home page with the motto \"Discipline is the motivation\" and weekly challenge call to action",
           "caption": "Home page"
         }
-      ]
+      ],
+      "summary": "A platform where women in tech grow through weekly team challenges and milestones, submit their work through GitHub and show it in a public gallery. Organizers run everything from an admin console. 44 teams are active.",
+      "badges": []
     },
     {
       "slug": "unishare",
@@ -430,7 +462,9 @@
           "alt": "UniShare browse page: a grid of rental items with categories and prices in ETB per day",
           "caption": "Browse page"
         }
-      ]
+      ],
+      "summary": "A marketplace where students rent items such as calculators, laptops and furniture from each other instead of buying. Verification through Ethiopia's national ID (Fayda) and Chapa payments run in test mode.",
+      "badges": []
     },
     {
       "slug": "hisab-mezgeb",
@@ -476,7 +510,9 @@
           "alt": "Hisab-Mezgeb mobile entry screen in Tigrigna for recording an amount, date and note",
           "caption": "Mobile entry screen"
         }
-      ]
+      ],
+      "summary": "A simple app that replaces my father's paper notebook. It records daily income and expenses, tracks what each customer owes, works in Amharic, Tigrigna and English, and installs on a phone like an app.",
+      "badges": []
     },
     {
       "slug": "resort-ai",
@@ -520,7 +556,9 @@
           "alt": "Gezana Solution admin panel: the Prediction & Pricing dashboard with occupancy versus suggested price",
           "caption": "Prediction & pricing dashboard"
         }
-      ]
+      ],
+      "summary": "Helps resort managers plan ahead. A forecasting model trained on two years of resort records predicts guest arrivals, staffing needs and revenue, and shows them in a simple dashboard.",
+      "badges": []
     },
     {
       "slug": "block-pay",
@@ -568,6 +606,10 @@
           "alt": "BlockPay landing page: \"The Future of Freelance Escrow\" on Cardano, with the four-step workflow",
           "caption": "Landing page"
         }
+      ],
+      "summary": "Freelance escrow on Cardano. A client locks the agreed amount in a smart contract that releases it milestone by milestone, with a dispute path and admin arbitration. Private keys stay on the user's side.",
+      "badges": [
+        "1st place · DirectEd Ethiopia Hackathon"
       ]
     },
     {
@@ -617,7 +659,9 @@
           "alt": "SolanaPilot registry explorer listing programs registered from the VS Code extension on Solana devnet",
           "caption": "Registry explorer"
         }
-      ]
+      ],
+      "summary": "A VS Code extension that takes a Solana idea through planning, building, testing, security review and devnet deployment, fixing compiler errors on its own and registering each program in a public explorer. Works with Gemini, Anthropic, OpenAI-compatible models or free offline Ollama.",
+      "badges": []
     },
     {
       "slug": "impact",
@@ -669,7 +713,9 @@
           "alt": "Proof of Impact landing page: \"Impact people can actually see, and trust\", with a Sepolia verified badge",
           "caption": "Landing page"
         }
-      ]
+      ],
+      "summary": "Impact certificates anyone can verify on Ethereum, paired with stories shared only with consent. Participants decide whether their story is public and can change it later without affecting the certificate. Runs on the Sepolia testnet.",
+      "badges": []
     },
     {
       "slug": "solidity-notebook",
@@ -709,7 +755,15 @@
           }
         ]
       },
-      "plates": []
+      "plates": [
+        {
+          "src": "/plates/solidity-notebook.png",
+          "alt": "GitHub folder listing of 30 Days of Solidity submissions, with daily folders from day01 to day15",
+          "caption": "30 Days of Solidity submissions"
+        }
+      ],
+      "summary": "My Solidity practice, kept in public: short mini challenges and a 30-day series of daily submissions, all committed to GitHub.",
+      "badges": []
     }
   ],
   "community": [
@@ -719,7 +773,7 @@
       "org": "Athena Nexus",
       "role": "Co-founder",
       "since": "",
-      "summary": "A student-led tech community for female students in Computer Science, Information Systems and Software Engineering. We started it after seeing the confidence gap and isolation many girls face in technical fields, and we replace studying alone with building together. Our model is simple: Learn, Share, Build. Members work in teams of three on real projects, using Git and industry workflows.",
+      "summary": "A student-led tech community for female students, built on Learn, Share, Build. Members work in teams of three on real projects with Git and industry workflows. I co-founded it, and it has grown to more than 190 members on Telegram.",
       "highlights": [
         "Co-founded the community; it has grown to more than 100 members on Telegram.",
         "Built the live project platform where members submit their GitHub repositories (see Works).",
@@ -741,9 +795,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "/plates/athena-nexus-community.png",
+          "alt": "Three women students coding together on laptops, with HTML, CSS, JavaScript, React and Node.js labels floating above them",
+          "caption": "Learn, Share, Build"
         }
       ],
       "mission": "Wisdom, courage and connection for the next generation of women in tech."
@@ -754,7 +808,7 @@
       "org": "Dev3Pack",
       "role": "Ethiopian Chapter Lead",
       "since": "",
-      "summary": "Dev3Pack's Ethiopian chapter empowers women and student builders to make the move from Web2 into AI and Web3. As chapter lead I connect local developers to global opportunities: hackathons, learning sessions and the people already building in the ecosystem.",
+      "summary": "I lead the Ethiopian chapter, connecting local developers to global Web3 opportunities. We run a local build station in Addis Ababa, and one of its projects won the global Best Agentic App track.",
       "highlights": [
         "Hosted a Solana for Students online session, where the founder shared how to build on Solana and find a job in its ecosystem.",
         "Host a local build station in Addis Ababa.",
@@ -776,9 +830,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "/plates/dev3pack-ethiopia.png",
+          "alt": "Group photo of Dev3Pack Ethiopia chapter members standing together indoors in Addis Ababa",
+          "caption": "The Addis Ababa build station"
         }
       ]
     },
@@ -788,7 +842,7 @@
       "org": "Millennium Fellowship",
       "role": "Millennium Fellow",
       "since": "2025",
-      "summary": "A support group I started with around 40 girls from Tigray who study at Addis Ababa University. We all lived through the three-year war; these girls are strong, very smart and mostly doing great in their studies. School is not enough on its own, so we help each other grow in tech, leadership, communication and confidence.",
+      "summary": "A support group I started with around 40 students at Addis Ababa University so we can grow together in tech, leadership, communication and confidence. We share free courses and learn from each other.",
       "highlights": [
         "Started the group with around 40 Tigrayan students at Addis Ababa University.",
         "We share free courses with each other, like the SheCodes coding lessons.",
@@ -806,7 +860,13 @@
         "site": "https://www.millenniumfellows.org/fellow/2025/aauet/meseret-birhanu-nigus",
         "telegram": ""
       },
-      "plates": [],
+      "plates": [
+        {
+          "src": "/plates/sisterhood-squad.png",
+          "alt": "Millennium Fellowship page presenting Meseret Birhanu Nigus as a 2025 Millennium Fellow, with her quote about supporting girls in her region",
+          "caption": "Millennium Fellowship, class of 2025"
+        }
+      ],
       "mission": "To create a safe, loving space where we grow not just as students, but as future leaders and change-makers."
     }
   ],
@@ -820,7 +880,7 @@
       },
       {
         "name": "Prepare",
-        "text": "I never start from an empty folder. Each project begins from a template repository with CI/CD, configuration, linting and Husky pre-commit hooks ready, so quality checks run from the first commit."
+        "text": "I start from a template repository with CI/CD, configuration, linting and Husky pre-commit hooks ready, so quality checks run from the first commit."
       },
       {
         "name": "Build",
@@ -828,7 +888,7 @@
       },
       {
         "name": "Test",
-        "text": "Automated tests where they fit, Postman for every API endpoint, and real people for the frontend. Watching someone use it catches what no test suite will."
+        "text": "Automated tests where they fit, Postman for APIs, and real people for the frontend. Watching someone use it catches what no test suite will."
       },
       {
         "name": "Ship & track",
@@ -842,10 +902,10 @@
     "linkedin": "https://linkedin.com/in/meseret-birhanu-nigus",
     "x": "https://x.com/MessiBre21",
     "telegramChannel": "https://t.me/MessiBre",
-    "whatsapp": "https://wa.me/251925623029",
+    "whatsapp": "https://wa.me/messibre",
     "upwork": "https://www.upwork.com/freelancers/~01542ab73556067a73",
     "blog": {
-      "label": "Journal",
+      "label": "Blog",
       "url": "https://meseret-birhanu.vercel.app"
     },
     "youtube": "https://www.youtube.com/@MessiBre"

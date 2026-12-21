@@ -1,94 +1,54 @@
+import { Code, Globe, Play } from "lucide-react";
 import { BookDialog } from "@/components/book/book-dialog";
-import { BookTabs, type BookTab } from "@/components/book/book-tabs";
-import { PlateViewer } from "@/components/book/plate-viewer";
-import {
-  BookTitle,
-  LinkButtons,
-  MetaRows,
-  NumberedList,
-  Pitch,
-  Prose,
-  RunningLabel,
-  SmallHeading,
-  Stats,
-  Tags,
-} from "@/components/book/parts";
+import { BookPlate } from "@/components/book/plate-viewer";
+import { AwardPills, BookTitle, LinkButtons, Pitch, Prose, RoleLine, Tags } from "@/components/book/parts";
 import { loadPlates } from "@/lib/plates";
-import {
-  SHELF_LABELS,
-  bookHref,
-  getShelfPosition,
-  hasText,
-  nonEmpty,
-  toRoman,
-  type Project,
-} from "@/lib/portfolio";
+import { bookHref, getLibraryPosition, hasText, nonEmpty, type Project } from "@/lib/portfolio";
 
 export function ProjectBook({ project }: { project: Project }) {
-  const position = getShelfPosition(project.shelf, project.slug);
-  const volume = `Vol. ${toRoman(position.index + 1)} / ${toRoman(position.total)}`;
+  const href = bookHref(project.shelf, project.slug);
+  const position = getLibraryPosition(href);
   const titleId = `book-title-${project.slug}`;
-  const plates = loadPlates(project.plates);
-
-  const tabs: BookTab[] = [];
-  if (hasText(project.problem)) {
-    tabs.push({ id: "story", label: "Story", content: <Prose text={project.problem} dropCap /> });
-  }
-  if (hasText(project.hardest)) {
-    tabs.push({
-      id: "challenge",
-      label: "Challenge",
-      content: (
-        <div>
-          <SmallHeading>The hardest part</SmallHeading>
-          <Prose text={project.hardest} />
-        </div>
-      ),
-    });
-  }
-  if (nonEmpty(project.highlights).length > 0) {
-    tabs.push({ id: "highlights", label: "Highlights", content: <NumberedList items={project.highlights} /> });
-  }
-  if (plates.length > 0) {
-    tabs.push({ id: "plates", label: "Plates", content: <PlateViewer plates={plates} /> });
-  }
+  const [plate] = loadPlates(project.plates);
+  const summary = hasText(project.summary) ? project.summary : project.pitch;
+  const tags =
+    project.shelf === "web3" && hasText(project.chain)
+      ? [project.chain, ...nonEmpty(project.stack).filter((s) => s !== project.chain)]
+      : project.stack;
 
   return (
     <BookDialog
       titleId={titleId}
-      spineHref={bookHref(project.shelf, project.slug)}
-      volumeLabel={volume}
+      spineHref={href}
+      volumeLabel={position.volumeLabel}
       prev={position.prev}
       next={position.next}
       left={
         <>
-          <RunningLabel tag={project.shelf === "web3" ? project.chain : undefined}>
-            {SHELF_LABELS[project.shelf]}
-          </RunningLabel>
-          <BookTitle id={titleId} title={project.title} volume={volume} />
-          <Pitch>{project.pitch}</Pitch>
-          <MetaRows
-            rows={[
-              ["Year", project.year],
-              ["Role", project.role],
-              ["Team", project.team],
-              ...(project.shelf === "web3" ? ([["Status", project.status]] as [string, string][]) : []),
-            ]}
-          />
-          <Tags items={project.stack} />
-          <Stats stats={project.stats} />
+          <AwardPills badges={project.badges} />
+          <BookTitle id={titleId} title={project.title} />
+          <Pitch text={project.pitch !== summary ? project.pitch : ""} />
+          <RoleLine parts={[project.role]} />
+          <Tags items={tags} max={6} />
         </>
       }
-      right={<BookTabs tabs={tabs} />}
-      rightFooter={
+      leftFooter={
         <LinkButtons
           links={[
-            { label: "Live", href: project.links?.live },
-            { label: "Code", href: project.links?.source },
-            { label: "Demo", href: project.links?.demo },
-            ...(project.links?.repos ?? []),
+            { label: "Visit site", href: project.links?.live, icon: Globe },
+            { label: "Source code", href: project.links?.source, icon: Code },
+            { label: "Watch demo", href: project.links?.demo, icon: Play },
+            ...(project.links?.repos ?? []).map((repo) => ({ ...repo, icon: Code })),
           ]}
         />
+      }
+      right={
+        <>
+          {plate ? <BookPlate plate={plate} fill /> : null}
+          <div className={plate ? "mt-5" : ""}>
+            <Prose text={summary} />
+          </div>
+        </>
       }
     />
   );

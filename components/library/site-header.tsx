@@ -8,20 +8,23 @@ export function SiteHeader() {
   return (
     <header className="relative w-full">
       <nav aria-label="Site" className="flex justify-end gap-1 px-4 pt-4 md:px-8 md:pt-6">
-        <Link
+        <a
           href="/cv"
-          className="rounded px-3 py-2.5 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-parchment"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center rounded px-3 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-parchment"
         >
           CV
-        </Link>
+          <span className="sr-only"> (PDF, opens in a new tab)</span>
+        </a>
         {hasText(contact.blog?.url) ? (
           <a
             href={contact.blog.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded px-3 py-2.5 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-parchment"
+            className="inline-flex min-h-11 items-center rounded px-3 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-parchment"
           >
-            {contact.blog.label || "Journal"}
+            Blog
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : null}

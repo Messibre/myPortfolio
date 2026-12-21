@@ -5,6 +5,7 @@ import {
   hasText,
   portfolio,
   projectDescription,
+  projectLongDescription,
   type Project,
 } from "@/lib/portfolio";
 
@@ -103,7 +104,8 @@ export function softwareJsonLd(project: Project, path: string) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: project.title,
-    description: projectDescription(project),
+    description: projectLongDescription(project) || projectDescription(project),
+    abstract: projectDescription(project),
     url: hasText(project.links.live) ? project.links.live : absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
     author: { "@id": PERSON_ID },

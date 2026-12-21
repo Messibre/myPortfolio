@@ -1,6 +1,8 @@
 import { BookSpine } from "@/components/library/book-spine";
 import { FadeIn } from "@/components/library/fade-in";
 import {
+  AUTHOR_BOOK,
+  METHOD_BOOK,
   SHELF_LABELS,
   bookHref,
   getShelf,
@@ -49,8 +51,8 @@ export function Shelves() {
       <Shelf id="works" fade={false}>
         <li className="flex items-end gap-2 border-r border-foreground/10 pr-3 md:gap-2.5 md:pr-5">
           <BookSpine
-            href="/author"
-            title="The Author"
+            href={AUTHOR_BOOK.href}
+            title={AUTHOR_BOOK.title}
             description={author.headline}
             index={0}
             variant="leather"
@@ -86,8 +88,8 @@ export function Shelves() {
           ))}
           <li className="border-l border-foreground/10 pl-3 md:pl-5">
             <BookSpine
-              href="/method"
-              title="The Method"
+              href={METHOD_BOOK.href}
+              title={METHOD_BOOK.title}
               description={method.title}
               index={1}
               variant="leather"

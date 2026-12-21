@@ -1,6 +1,6 @@
 import { BookDialog } from "@/components/book/book-dialog";
-import { BookTitle, RunningLabel } from "@/components/book/parts";
-import { SHELF_LABELS, getReferencePosition, hasText, portfolio, toRoman } from "@/lib/portfolio";
+import { BookTitle } from "@/components/book/parts";
+import { METHOD_BOOK, getLibraryPosition, hasText, portfolio, toRoman } from "@/lib/portfolio";
 
 const TITLE_ID = "book-title-method";
 
@@ -26,20 +26,19 @@ function StepList({ steps, offset }: { steps: Step[]; offset: number }) {
 
 export function MethodBook() {
   const { method } = portfolio;
-  const position = getReferencePosition("/method");
+  const position = getLibraryPosition(METHOD_BOOK.href);
   const steps = (method.steps ?? []).filter((s) => hasText(s.name) && hasText(s.text));
   const split = Math.min(2, steps.length);
 
   return (
     <BookDialog
       titleId={TITLE_ID}
-      spineHref="/method"
-      volumeLabel={`Vol. ${toRoman(position.index + 1)} / ${toRoman(position.total)}`}
+      spineHref={METHOD_BOOK.href}
+      volumeLabel={position.volumeLabel}
       prev={position.prev}
       next={position.next}
       left={
         <>
-          <RunningLabel>{SHELF_LABELS.web3}</RunningLabel>
           <BookTitle id={TITLE_ID} title={method.title} />
           {hasText(method.intro) ? (
             <p className="mb-4 text-pretty font-serif text-sm italic leading-relaxed text-charcoal/90">
