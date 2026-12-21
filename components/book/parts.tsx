@@ -1,4 +1,4 @@
-import { BookOpen, ExternalLink } from "lucide-react";
+import { BookOpen, ExternalLink, type LucideIcon } from "lucide-react";
 import { hasText, nonEmpty } from "@/lib/portfolio";
 
 export function RunningLabel({ children }: { children: React.ReactNode }) {
@@ -48,6 +48,21 @@ export function AwardPills({ badges }: { badges?: string[] }) {
   );
 }
 
+export function FieldList({ fields }: { fields: { label: string; value?: string | number }[] }) {
+  const list = fields.filter((f) => hasText(String(f.value ?? "")));
+  if (list.length === 0) return null;
+  return (
+    <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-4">
+      {list.map((field) => (
+        <div key={field.label} className={`flex flex-col gap-1 ${field.label === "Role" ? "col-span-2" : ""}`}>
+          <dt className="font-mono text-xs uppercase tracking-[0.25em] text-ink-muted">{field.label}</dt>
+          <dd className="font-mono text-sm text-charcoal">{field.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: number; label?: string }) {
   const list = nonEmpty(items).slice(0, max);
   if (list.length === 0) return null;
@@ -56,7 +71,7 @@ export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: n
       {list.map((item) => (
         <li
           key={item}
-          className="rounded-sm border border-charcoal/25 bg-charcoal/[0.05] px-2 py-1 font-mono text-xs text-charcoal"
+          className="rounded-sm border border-charcoal/20 bg-charcoal/[0.06] px-2 py-0.5 font-mono text-xs text-charcoal/90"
         >
           {item}
         </li>
@@ -81,23 +96,24 @@ export function Prose({ text, dropCap = false, large = false }: { text: string; 
 export interface BookLink {
   label: string;
   href: string | undefined;
+  icon?: LucideIcon;
 }
 
 export function LinkButtons({ links }: { links: BookLink[] }) {
-  const list = links.filter((l): l is { label: string; href: string } => hasText(l.href));
+  const list = links.filter((l): l is BookLink & { href: string } => hasText(l.href));
   if (list.length === 0) return null;
   return (
-    <ul className="flex flex-wrap gap-2 border-t border-charcoal/15 pt-3">
-      {list.map((link) => (
-        <li key={link.label}>
+    <ul className="flex flex-wrap gap-2 pt-3">
+      {list.map(({ label, href, icon: Icon = ExternalLink }) => (
+        <li key={label}>
           <a
-            href={link.href}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center gap-2 rounded border border-charcoal/30 px-4 font-mono text-xs uppercase tracking-[0.18em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light"
+            className="flex min-h-9 items-center gap-2 rounded-sm border border-charcoal/25 bg-charcoal/[0.04] px-3 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light"
           >
-            {link.label}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {label}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

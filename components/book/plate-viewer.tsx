@@ -11,7 +11,7 @@ export interface SizedPlate extends Plate {
   height: number;
 }
 
-export function BookPlate({ plate }: { plate: SizedPlate }) {
+export function BookPlate({ plate, compact = false }: { plate: SizedPlate; compact?: boolean }) {
   const [enlarged, setEnlarged] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -21,7 +21,7 @@ export function BookPlate({ plate }: { plate: SizedPlate }) {
   }, []);
 
   return (
-    <figure className="mb-5 flex flex-col items-center gap-2">
+    <figure className={`flex flex-col items-center gap-2 ${compact ? "" : "mb-5"}`}>
       <button
         ref={triggerRef}
         type="button"
@@ -36,10 +36,10 @@ export function BookPlate({ plate }: { plate: SizedPlate }) {
           height={plate.height}
           sizes="(min-width: 768px) 400px, 90vw"
           loading="lazy"
-          className="sepia-plate h-auto max-h-[220px] w-full object-cover object-top"
+          className={`sepia-plate h-auto w-full object-cover object-top ${compact ? "max-h-24" : "max-h-[220px]"}`}
         />
       </button>
-      {hasText(plate.caption) ? (
+      {!compact && hasText(plate.caption) ? (
         <figcaption className="text-center font-serif text-sm italic text-ink-muted">{plate.caption}</figcaption>
       ) : null}
 
