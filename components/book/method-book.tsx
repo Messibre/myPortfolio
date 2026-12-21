@@ -1,6 +1,6 @@
 import { BookDialog } from "@/components/book/book-dialog";
-import { BookTitle, RunningLabel } from "@/components/book/parts";
-import { METHOD_BOOK, SHELF_LABELS, getLibraryPosition, hasText, portfolio, toRoman } from "@/lib/portfolio";
+import { BookTitle } from "@/components/book/parts";
+import { METHOD_BOOK, getLibraryPosition, hasText, portfolio, toRoman } from "@/lib/portfolio";
 
 const TITLE_ID = "book-title-method";
 
@@ -39,7 +39,6 @@ export function MethodBook() {
       next={position.next}
       left={
         <>
-          <RunningLabel>{SHELF_LABELS.web3}</RunningLabel>
           <BookTitle id={TITLE_ID} title={method.title} />
           {hasText(method.intro) ? (
             <p className="mb-4 text-pretty font-serif text-sm italic leading-relaxed text-charcoal/90">

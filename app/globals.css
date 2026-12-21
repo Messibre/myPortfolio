@@ -60,13 +60,6 @@
     scrollbar-color: hsl(var(--charcoal) / 0.25) transparent;
   }
 
-  @media (min-width: 768px) {
-    .page-scroll {
-      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
-      mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
-    }
-  }
-
   .drop-cap::first-letter {
     float: left;
     font-family: var(--font-playfair-display), Georgia, serif;

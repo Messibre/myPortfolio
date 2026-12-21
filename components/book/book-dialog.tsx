@@ -13,6 +13,7 @@ interface BookDialogProps {
   prev?: Neighbour;
   next?: Neighbour;
   left?: React.ReactNode;
+  leftFooter?: React.ReactNode;
   right?: React.ReactNode;
   rightFooter?: React.ReactNode;
   single?: React.ReactNode;
@@ -41,6 +42,7 @@ function BookDialogInner({
   prev,
   next,
   left,
+  leftFooter,
   right,
   rightFooter,
   single,
@@ -149,7 +151,7 @@ function BookDialogInner({
       <svg className="absolute h-0 w-0" aria-hidden="true">
         <defs>
           <clipPath id="deckle-edge" clipPathUnits="objectBoundingBox">
-            <path d="M 0.003,0.006 C 0.02,0.003 0.05,0.008 0.08,0.004 C 0.12,0.001 0.16,0.007 0.20,0.003 C 0.25,0.000 0.30,0.006 0.35,0.003 C 0.40,0.001 0.45,0.005 0.50,0.002 C 0.55,0.000 0.60,0.006 0.65,0.003 C 0.70,0.001 0.75,0.005 0.80,0.002 C 0.85,0.000 0.90,0.007 0.95,0.004 C 0.97,0.002 0.99,0.005 0.997,0.006 C 0.999,0.03 0.995,0.06 0.998,0.10 C 1.000,0.15 0.996,0.20 0.999,0.25 C 1.001,0.30 0.997,0.35 0.999,0.40 C 1.001,0.45 0.996,0.50 0.999,0.55 C 1.001,0.60 0.997,0.65 0.999,0.70 C 1.001,0.75 0.996,0.80 0.998,0.85 C 1.000,0.90 0.997,0.95 0.998,0.994 C 0.97,0.997 0.95,0.993 0.92,0.996 C 0.88,0.999 0.84,0.994 0.80,0.997 C 0.75,1.000 0.70,0.994 0.65,0.997 C 0.60,0.999 0.55,0.995 0.50,0.998 C 0.45,1.000 0.40,0.994 0.35,0.997 C 0.30,0.999 0.25,0.995 0.20,0.997 C 0.15,1.000 0.10,0.994 0.05,0.997 C 0.03,0.999 0.01,0.995 0.003,0.994 C 0.001,0.95 0.005,0.90 0.002,0.85 C 0.000,0.80 0.004,0.75 0.001,0.70 C -0.001,0.65 0.003,0.60 0.001,0.55 C -0.001,0.50 0.004,0.45 0.001,0.40 C -0.001,0.35 0.003,0.30 0.001,0.25 C -0.001,0.20 0.004,0.15 0.002,0.10 C 0.000,0.06 0.004,0.03 0.003,0.006 Z" />
+            <path d="M 0.006,0.012 C 0.020,0.006 0.050,0.016 0.080,0.008 C 0.120,0.002 0.160,0.014 0.200,0.006 C 0.250,0.000 0.300,0.012 0.350,0.006 C 0.400,0.002 0.450,0.010 0.500,0.004 C 0.550,0.000 0.600,0.012 0.650,0.006 C 0.700,0.002 0.750,0.010 0.800,0.004 C 0.850,0.000 0.900,0.014 0.950,0.008 C 0.970,0.004 0.980,0.010 0.994,0.012 C 0.998,0.030 0.990,0.060 0.996,0.100 C 1.000,0.150 0.992,0.200 0.998,0.250 C 1.002,0.300 0.994,0.350 0.998,0.400 C 1.002,0.450 0.992,0.500 0.998,0.550 C 1.002,0.600 0.994,0.650 0.998,0.700 C 1.002,0.750 0.992,0.800 0.996,0.850 C 1.000,0.900 0.994,0.950 0.996,0.988 C 0.970,0.994 0.950,0.986 0.920,0.992 C 0.880,0.998 0.840,0.988 0.800,0.994 C 0.750,1.000 0.700,0.988 0.650,0.994 C 0.600,0.998 0.550,0.990 0.500,0.996 C 0.450,1.000 0.400,0.988 0.350,0.994 C 0.300,0.998 0.250,0.990 0.200,0.994 C 0.150,1.000 0.100,0.988 0.050,0.994 C 0.030,0.998 0.020,0.990 0.006,0.988 C 0.002,0.950 0.010,0.900 0.004,0.850 C 0.000,0.800 0.008,0.750 0.002,0.700 C -0.002,0.650 0.006,0.600 0.002,0.550 C -0.002,0.500 0.008,0.450 0.002,0.400 C -0.002,0.350 0.006,0.300 0.002,0.250 C -0.002,0.200 0.008,0.150 0.004,0.100 C 0.000,0.060 0.008,0.030 0.006,0.012 Z" />
           </clipPath>
         </defs>
       </svg>
@@ -172,6 +174,17 @@ function BookDialogInner({
         className={`relative h-full w-full md:h-[min(660px,calc(100vh-3rem))] md:max-w-[980px] ${motionClass}`}
         style={{ filter: "drop-shadow(0 25px 30px rgba(0,0,0,0.55))" }}
       >
+      {/* Two offset copies of the page shape read as a stack of pages at the edge. */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{ clipPath: "url(#deckle-edge)", background: "hsl(37 32% 52%)", transform: "translate(6px, 6px)" }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{ clipPath: "url(#deckle-edge)", background: "hsl(38 36% 58%)", transform: "translate(3px, 3px)" }}
+        aria-hidden="true"
+      />
       <div
         ref={dialogRef}
         role="dialog"
@@ -181,10 +194,20 @@ function BookDialogInner({
         style={{
           clipPath: "url(#deckle-edge)",
           backgroundImage:
-            "linear-gradient(135deg, hsl(39 45% 74%) 0%, hsl(39 40% 66%) 50%, hsl(39 38% 62%) 100%)",
+            "linear-gradient(135deg, hsl(39 46% 72%) 0%, hsl(38 42% 64%) 55%, hsl(36 40% 58%) 100%)",
         }}
       >
-        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true" />
+        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.055]" aria-hidden="true" />
+        {!single ? (
+          <div
+            className="pointer-events-none absolute inset-y-0 left-1/2 right-0 hidden bg-[rgba(60,35,10,0.05)] md:block"
+            aria-hidden="true"
+          />
+        ) : null}
+        <div
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_0_90px_rgba(110,70,20,0.28)]"
+          aria-hidden="true"
+        />
 
         {/* Close */}
         <div className="sticky top-0 z-30 flex justify-end bg-parchment/90 px-4 py-3 md:absolute md:right-3 md:top-3 md:bg-transparent md:p-0">
@@ -206,25 +229,28 @@ function BookDialogInner({
           </div>
         ) : (
           <div className="relative z-10 flex flex-none flex-col md:min-h-0 md:flex-1 md:flex-row">
-            {/* Binding fold */}
+            {/* Center crease: fold shadow, a crisp ink line and a thin highlight */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-10 -translate-x-1/2 md:block"
+              className="pointer-events-none absolute inset-y-0 hidden w-[66px] md:block"
               style={{
+                left: "calc(50% - 36px)",
                 background:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 20%, rgba(0,0,0,0.14) 40%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.14) 60%, rgba(0,0,0,0.06) 80%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0px, rgba(0,0,0,0.18) 36px, rgba(50,30,10,0.5) 36px, rgba(50,30,10,0.5) 37px, rgba(255,240,200,0.35) 37px, rgba(255,240,200,0.35) 38px, rgba(0,0,0,0.22) 38px, transparent 66px)",
               }}
               aria-hidden="true"
             />
-            <div className="page-scroll px-6 pb-8 pt-2 md:min-h-0 md:flex-1 md:overflow-y-auto md:pb-8 md:pl-14 md:pr-10 md:pt-10">
+            <div className="page-scroll flex flex-col px-6 pb-6 pt-2 md:min-h-0 md:w-1/2 md:flex-none md:overflow-y-auto md:pb-4 md:pl-14 md:pr-12 md:pt-12">
               {left}
+              {leftFooter ? <div className="mt-auto hidden pt-6 md:block">{leftFooter}</div> : null}
             </div>
             <div className="mx-6 h-px bg-charcoal/15 md:hidden" aria-hidden="true" />
-            <div className="flex flex-col md:min-h-0 md:flex-1">
-              <div className="page-scroll px-6 pb-8 pt-8 md:min-h-0 md:flex-1 md:overflow-y-auto md:pb-6 md:pl-10 md:pr-14 md:pt-14">
+            <div className="flex flex-col md:min-h-0 md:w-1/2 md:flex-none">
+              <div className="page-scroll flex flex-col px-6 pb-6 pt-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:pb-4 md:pl-12 md:pr-14 md:pt-16">
                 {right}
               </div>
+              {leftFooter ? <div className="px-6 pb-6 md:hidden">{leftFooter}</div> : null}
               {rightFooter ? (
-                <div className="px-6 pb-4 md:pl-10 md:pr-14">{rightFooter}</div>
+                <div className="px-6 pb-4 md:pl-12 md:pr-14">{rightFooter}</div>
               ) : null}
             </div>
           </div>
@@ -257,7 +283,7 @@ function BookDialogInner({
         {/* Page navigation */}
         <nav
           aria-label="Volumes"
-          className="sticky bottom-0 z-20 mt-auto flex items-center justify-between gap-2 border-t border-charcoal/15 bg-parchment/95 px-4 py-1.5 md:relative md:bg-transparent md:px-12"
+          className="relative z-20 mt-auto flex items-center justify-between gap-2 px-4 pb-3 md:px-12 md:pb-4"
         >
           <button
             type="button"

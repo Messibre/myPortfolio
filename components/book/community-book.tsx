@@ -1,9 +1,9 @@
-import { ExternalLink, Linkedin, Mail, Send } from "lucide-react";
+import { Globe, Linkedin, Mail, Send } from "lucide-react";
 import { BookDialog } from "@/components/book/book-dialog";
 import { BookPlate } from "@/components/book/plate-viewer";
-import { BookTitle, FieldList, LinkButtons, Prose, RunningLabel } from "@/components/book/parts";
+import { BookTitle, LinkButtons, Prose, RoleLine } from "@/components/book/parts";
 import { loadPlates } from "@/lib/plates";
-import { bookHref, getLibraryPosition, hasText, SHELF_LABELS, type CommunityEntry } from "@/lib/portfolio";
+import { bookHref, getLibraryPosition, hasText, type CommunityEntry } from "@/lib/portfolio";
 
 export function CommunityBook({ entry }: { entry: CommunityEntry }) {
   const href = bookHref("community", entry.slug);
@@ -20,35 +20,23 @@ export function CommunityBook({ entry }: { entry: CommunityEntry }) {
       next={position.next}
       left={
         <>
-          <RunningLabel>{SHELF_LABELS.community}</RunningLabel>
           <BookTitle id={titleId} title={entry.title} />
-          <FieldList
-            fields={[
-              { label: "Role", value: entry.role },
-              { label: "Organisation", value: entry.org !== entry.title ? entry.org : "" },
-              { label: "Since", value: entry.since },
+          <RoleLine
+            parts={[
+              entry.role,
+              entry.org !== entry.title ? entry.org : "",
+              hasText(entry.since) ? `Since ${entry.since}` : "",
             ]}
           />
         </>
       }
-      right={
-        <>
-          <RunningLabel>The Story</RunningLabel>
-          <Prose text={entry.summary} />
-          {plate ? (
-            <div className="mt-4">
-              <BookPlate plate={plate} compact />
-            </div>
-          ) : null}
-        </>
-      }
-      rightFooter={
+      leftFooter={
         <LinkButtons
           links={[
-            { label: "Site", href: entry.links?.site, icon: ExternalLink },
+            { label: "Site", href: entry.links?.site, icon: Globe },
             { label: "Telegram", href: entry.links?.telegram, icon: Send },
             { label: "LinkedIn", href: entry.links?.linkedin, icon: Linkedin },
-            { label: "X", href: entry.links?.x, icon: ExternalLink },
+            { label: "X", href: entry.links?.x },
             {
               label: "Email",
               href: hasText(entry.links?.email) ? `mailto:${entry.links.email}` : "",
@@ -56,6 +44,14 @@ export function CommunityBook({ entry }: { entry: CommunityEntry }) {
             },
           ]}
         />
+      }
+      right={
+        <>
+          {plate ? <BookPlate plate={plate} fill /> : null}
+          <div className={plate ? "mt-5" : ""}>
+            <Prose text={entry.summary} />
+          </div>
+        </>
       }
     />
   );

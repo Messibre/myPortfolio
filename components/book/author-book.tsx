@@ -10,7 +10,7 @@ export function AuthorBook() {
   const position = getLibraryPosition(AUTHOR_BOOK.href);
   const alias = seo.alternateNames?.find((n) => /messibre/i.test(n)) ?? "MessiBre";
   const summary = nonEmpty(author.summary ?? author.bio);
-  const jobs = (experience ?? []).filter((job) => hasText(job.role));
+  const jobs = (experience ?? []).filter((job) => hasText(job.role)).slice(0, 3);
   const educationLine = [
     [education?.degree, education?.school].filter(hasText).join(", "),
     education?.current,
@@ -29,39 +29,24 @@ export function AuthorBook() {
         <>
           <BookTitle id={TITLE_ID} title={site.name} />
           {hasText(author.headline) ? (
-            <p className="mb-2 text-pretty font-serif text-base italic leading-relaxed text-charcoal/90">
+            <p className="mb-2 text-pretty font-serif text-lg italic leading-relaxed text-charcoal/90">
               {author.headline}
             </p>
           ) : null}
-          <p className="mb-4 font-serif text-sm text-ink-muted">Also known as {alias}</p>
+          <p className="mb-1 font-serif text-sm text-ink-muted">Also known as {alias}</p>
           {hasText(educationLine) ? (
-            <p className="mb-6 font-serif text-sm leading-relaxed text-charcoal">{educationLine}</p>
+            <p className="mb-4 font-serif text-sm leading-relaxed text-charcoal">{educationLine}</p>
           ) : null}
-          <Tags items={author.topSkills ?? []} label="Top skills" />
-          {hasText(author.recognition) ? (
-            <p className="mt-6 font-serif text-base italic text-charcoal">{author.recognition}</p>
-          ) : null}
-          <div className="-ml-3 mt-6">
-            <ContactLinks tone="paper" />
-          </div>
-        </>
-      }
-      right={
-        <>
-          <div className="flex flex-col gap-3">
-            {summary.map((paragraph, i) => (
-              <Prose key={paragraph} text={paragraph} dropCap={i === 0} />
-            ))}
-          </div>
+          <Tags items={author.topSkills ?? []} max={8} />
 
           {jobs.length > 0 ? (
             <>
               <OrnamentDivider />
-              <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-ink-muted">Experience</h2>
-              <ol className="flex flex-col gap-2">
+              <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-muted">Experience</h2>
+              <ol className="flex flex-col gap-3">
                 {jobs.map((job) => (
                   <li key={`${job.org}-${job.period}`}>
-                    <p className="font-serif text-sm font-bold text-charcoal">{job.role}</p>
+                    <p className="font-serif text-base font-bold leading-snug text-charcoal">{job.role}</p>
                     <p className="font-serif text-sm italic text-ink-muted">
                       {[job.org, job.period].filter(hasText).join(" \u00B7 ")}
                     </p>
@@ -72,13 +57,28 @@ export function AuthorBook() {
           ) : null}
         </>
       }
+      right={
+        <>
+          <div className="flex flex-col gap-3">
+            {summary.slice(0, 2).map((paragraph, i) => (
+              <Prose key={paragraph} text={paragraph} dropCap={i === 0} />
+            ))}
+          </div>
+          {hasText(author.recognition) ? (
+            <p className="mt-3 font-serif text-base italic leading-relaxed text-charcoal">{author.recognition}</p>
+          ) : null}
+        </>
+      }
       rightFooter={
-        <div className="flex items-center border-t border-charcoal/15 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="-ml-3">
+            <ContactLinks tone="paper" />
+          </div>
           <a
             href="/cv"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded bg-charcoal px-5 font-mono text-xs uppercase tracking-[0.2em] text-parchment-light transition-colors hover:bg-charcoal/85"
+            className="inline-flex min-h-11 items-center rounded-[2px] bg-charcoal px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-parchment-light transition-colors hover:bg-charcoal/85"
           >
             Download CV
             <span className="sr-only"> (PDF, opens in a new tab)</span>

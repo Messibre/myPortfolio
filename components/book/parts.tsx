@@ -1,9 +1,7 @@
 import { BookOpen, ExternalLink, type LucideIcon } from "lucide-react";
 import { hasText, nonEmpty } from "@/lib/portfolio";
 
-export function RunningLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink-muted">{children}</p>;
-}
+const INK_BORDER = "border-[rgba(40,25,10,0.35)]";
 
 export function BookTitle({ id, title }: { id: string; title: string }) {
   return (
@@ -11,13 +9,24 @@ export function BookTitle({ id, title }: { id: string; title: string }) {
       <h1
         id={id}
         tabIndex={-1}
-        className="text-balance font-serif text-2xl font-bold leading-tight text-charcoal outline-none md:text-3xl"
+        className="text-balance font-serif text-[32px] font-bold leading-tight text-charcoal outline-none md:text-[40px]"
       >
         {title}
       </h1>
       <span className="mt-3 block h-px w-[60px] bg-charcoal/40" aria-hidden="true" />
     </div>
   );
+}
+
+export function Pitch({ text }: { text?: string }) {
+  if (!hasText(text)) return null;
+  return <p className="mb-4 text-pretty font-serif text-lg italic leading-relaxed text-charcoal/90">{text}</p>;
+}
+
+export function RoleLine({ parts }: { parts: (string | undefined)[] }) {
+  const line = parts.filter(hasText).join(" \u00B7 ");
+  if (!hasText(line)) return null;
+  return <p className="mb-4 font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-ink-muted">{line}</p>;
 }
 
 export function OrnamentDivider() {
@@ -34,7 +43,7 @@ export function AwardPills({ badges }: { badges?: string[] }) {
   const list = nonEmpty(badges);
   if (list.length === 0) return null;
   return (
-    <ul className="mb-6 flex flex-wrap gap-2" aria-label="Awards">
+    <ul className="mb-5 flex flex-wrap gap-2" aria-label="Awards">
       {list.map((badge) => (
         <li
           key={badge}
@@ -48,22 +57,7 @@ export function AwardPills({ badges }: { badges?: string[] }) {
   );
 }
 
-export function FieldList({ fields }: { fields: { label: string; value?: string | number }[] }) {
-  const list = fields.filter((f) => hasText(String(f.value ?? "")));
-  if (list.length === 0) return null;
-  return (
-    <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-4">
-      {list.map((field) => (
-        <div key={field.label} className={`flex flex-col gap-1 ${field.label === "Role" ? "col-span-2" : ""}`}>
-          <dt className="font-mono text-xs uppercase tracking-[0.25em] text-ink-muted">{field.label}</dt>
-          <dd className="font-mono text-sm text-charcoal">{field.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: number; label?: string }) {
+export function Tags({ items, max, label = "Technologies" }: { items: string[]; max?: number; label?: string }) {
   const list = nonEmpty(items).slice(0, max);
   if (list.length === 0) return null;
   return (
@@ -71,7 +65,7 @@ export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: n
       {list.map((item) => (
         <li
           key={item}
-          className="rounded-sm border border-charcoal/20 bg-charcoal/[0.06] px-2 py-0.5 font-mono text-xs text-charcoal/90"
+          className={`rounded-[2px] border ${INK_BORDER} bg-charcoal/[0.05] px-2 py-0.5 font-mono text-xs text-charcoal/90`}
         >
           {item}
         </li>
@@ -80,14 +74,10 @@ export function Tags({ items, max, label = "Stack" }: { items: string[]; max?: n
   );
 }
 
-export function Prose({ text, dropCap = false, large = false }: { text: string; dropCap?: boolean; large?: boolean }) {
+export function Prose({ text, dropCap = false }: { text: string; dropCap?: boolean }) {
   if (!hasText(text)) return null;
   return (
-    <p
-      className={`text-pretty font-serif leading-relaxed text-charcoal ${large ? "text-lg md:text-xl" : "text-base"} ${
-        dropCap ? "drop-cap" : ""
-      }`}
-    >
+    <p className={`text-pretty font-serif text-lg leading-[1.7] text-charcoal ${dropCap ? "drop-cap" : ""}`}>
       {text}
     </p>
   );
@@ -103,17 +93,18 @@ export function LinkButtons({ links }: { links: BookLink[] }) {
   const list = links.filter((l): l is BookLink & { href: string } => hasText(l.href));
   if (list.length === 0) return null;
   return (
-    <ul className="flex flex-wrap gap-2 pt-3">
-      {list.map(({ label, href, icon: Icon = ExternalLink }) => (
+    <ul className="flex flex-wrap gap-2">
+      {list.map(({ label, href, icon: Icon }) => (
         <li key={label}>
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-9 items-center gap-2 rounded-sm border border-charcoal/25 bg-charcoal/[0.04] px-3 font-mono text-xs uppercase tracking-[0.12em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light"
+            className={`flex min-h-10 items-center gap-2 rounded-[2px] border ${INK_BORDER} bg-charcoal/[0.04] px-3 font-mono text-[11px] uppercase tracking-[0.15em] text-charcoal transition-colors hover:bg-charcoal hover:text-parchment-light`}
           >
-            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {Icon ? <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : null}
             {label}
+            <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

@@ -11,7 +11,15 @@ export interface SizedPlate extends Plate {
   height: number;
 }
 
-export function BookPlate({ plate, compact = false }: { plate: SizedPlate; compact?: boolean }) {
+export function BookPlate({
+  plate,
+  compact = false,
+  fill = false,
+}: {
+  plate: SizedPlate;
+  compact?: boolean;
+  fill?: boolean;
+}) {
   const [enlarged, setEnlarged] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -19,6 +27,34 @@ export function BookPlate({ plate, compact = false }: { plate: SizedPlate; compa
     setEnlarged(false);
     triggerRef.current?.focus({ preventScroll: true });
   }, []);
+
+  if (fill) {
+    return (
+      <figure className="flex min-h-[200px] flex-1 flex-col gap-2 md:min-h-[120px] lg:min-h-[220px]">
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setEnlarged(true)}
+          aria-label={`View full image: ${plate.alt}`}
+          className="group relative block min-h-0 w-full flex-1 cursor-zoom-in border border-[rgba(40,25,10,0.35)] bg-parchment-light p-1.5 shadow-[inset_0_0_12px_rgba(0,0,0,0.18)]"
+        >
+          <span className="relative block h-full w-full overflow-hidden">
+            <Image
+              src={`/plates/${plate.src}`}
+              alt={plate.alt}
+              fill
+              sizes="(min-width: 768px) 420px, 90vw"
+              className="sepia-plate object-cover object-top"
+            />
+          </span>
+        </button>
+        {hasText(plate.caption) ? (
+          <figcaption className="text-center font-serif text-sm italic text-ink-muted">{plate.caption}</figcaption>
+        ) : null}
+        {enlarged ? <Lightbox plate={plate} onClose={closeLightbox} /> : null}
+      </figure>
+    );
+  }
 
   return (
     <figure className={`flex flex-col items-center gap-2 ${compact ? "" : "mb-5"}`}>
