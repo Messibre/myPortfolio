@@ -264,22 +264,22 @@ function BookDialogInner({
             onClick={() => go("prev")}
             disabled={!prev}
             aria-label={prev ? `Previous volume: ${prev.title}` : "No previous volume"}
-            className="flex min-h-11 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
+            className="flex min-h-11 min-w-0 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span className="max-w-[9rem] truncate md:max-w-none">{prev?.title ?? "Previous"}</span>
+            <span className="min-w-0 max-w-[7.5rem] truncate sm:max-w-[12rem] md:max-w-none">{prev?.title ?? "Previous"}</span>
           </button>
           {volumeLabel ? (
-            <span className="whitespace-nowrap font-mono text-xs tracking-[0.2em] text-ink-muted">{volumeLabel}</span>
+            <span className="hidden whitespace-nowrap font-mono text-xs tracking-[0.2em] text-ink-muted sm:inline">{volumeLabel}</span>
           ) : null}
           <button
             type="button"
             onClick={() => go("next")}
             disabled={!next}
             aria-label={next ? `Next volume: ${next.title}` : "No next volume"}
-            className="flex min-h-11 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
+            className="flex min-h-11 min-w-0 items-center gap-2 rounded px-2 font-serif text-sm italic transition-colors hover:bg-charcoal/[0.08] disabled:invisible"
           >
-            <span className="max-w-[9rem] truncate md:max-w-none">{next?.title ?? "Next"}</span>
+            <span className="min-w-0 max-w-[7.5rem] truncate sm:max-w-[12rem] md:max-w-none">{next?.title ?? "Next"}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </nav>
