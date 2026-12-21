@@ -2,7 +2,7 @@
 
 A personal portfolio presented as a library. Each project, community role and reference volume is a book on a shelf: pick a spine, the book opens, and its pages hold the story, the stack, the evidence and the links.
 
-Live site: [meseret-birhanu.vercel.app](https://meseret-birhanu.vercel.app)
+Live site: [meseretportfolio.vercel.app](https://meseretportfolio.vercel.app)
 
 ## Features
 
@@ -88,4 +88,4 @@ The **content** (text in `data/portfolio.json`, the CV, screenshots, and persona
 ## Contact
 
 - GitHub: [@Messibre](https://github.com/Messibre)
-- Website: [meseret-birhanu.vercel.app](https://meseret-birhanu.vercel.app)
+- Website: [meseretportfolio.vercel.app](https://meseretportfolio.vercel.app)
