@@ -755,7 +755,13 @@
           }
         ]
       },
-      "plates": [],
+      "plates": [
+        {
+          "src": "/plates/solidity-notebook.png",
+          "alt": "GitHub folder listing of 30 Days of Solidity submissions, with daily folders from day01 to day15",
+          "caption": "30 Days of Solidity submissions"
+        }
+      ],
       "summary": "My Solidity practice, kept in public: short mini challenges and a 30-day series of daily submissions, all committed to GitHub.",
       "badges": []
     }
@@ -789,9 +795,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "/plates/athena-nexus-community.png",
+          "alt": "Three women students coding together on laptops, with HTML, CSS, JavaScript, React and Node.js labels floating above them",
+          "caption": "Learn, Share, Build"
         }
       ],
       "mission": "Wisdom, courage and connection for the next generation of women in tech."
@@ -824,9 +830,9 @@
       },
       "plates": [
         {
-          "src": "",
-          "alt": "",
-          "caption": ""
+          "src": "/plates/dev3pack-ethiopia.png",
+          "alt": "Group photo of Dev3Pack Ethiopia chapter members standing together indoors in Addis Ababa",
+          "caption": "The Addis Ababa build station"
         }
       ]
     },
@@ -854,7 +860,13 @@
         "site": "https://www.millenniumfellows.org/fellow/2025/aauet/meseret-birhanu-nigus",
         "telegram": ""
       },
-      "plates": [],
+      "plates": [
+        {
+          "src": "/plates/sisterhood-squad.png",
+          "alt": "Millennium Fellowship page presenting Meseret Birhanu Nigus as a 2025 Millennium Fellow, with her quote about supporting girls in her region",
+          "caption": "Millennium Fellowship, class of 2025"
+        }
+      ],
       "mission": "To create a safe, loving space where we grow not just as students, but as future leaders and change-makers."
     }
   ],

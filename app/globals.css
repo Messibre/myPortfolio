@@ -85,6 +85,15 @@
   }
 }
 
+/* A turning leaf carries its own paper so it reads as a sheet, not floating text. */
+@media (min-width: 768px) {
+  .leaf-paper {
+    background-image: linear-gradient(135deg, hsl(39 46% 72%) 0%, hsl(38 42% 64%) 55%, hsl(36 40% 58%) 100%);
+    box-shadow: 0 0 40px rgba(60, 35, 10, 0.25);
+    will-change: transform, filter;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

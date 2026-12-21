@@ -74,6 +74,38 @@ const config: Config = {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "leaf-lift-right": {
+          from: { transform: "rotateY(0deg)", filter: "brightness(1)" },
+          to: { transform: "rotateY(-90deg)", filter: "brightness(0.7)" },
+        },
+        "leaf-land-left": {
+          from: { transform: "rotateY(90deg)", filter: "brightness(0.7)" },
+          to: { transform: "rotateY(0deg)", filter: "brightness(1)" },
+        },
+        "leaf-lift-left": {
+          from: { transform: "rotateY(0deg)", filter: "brightness(1)" },
+          to: { transform: "rotateY(90deg)", filter: "brightness(0.7)" },
+        },
+        "leaf-land-right": {
+          from: { transform: "rotateY(-90deg)", filter: "brightness(0.7)" },
+          to: { transform: "rotateY(0deg)", filter: "brightness(1)" },
+        },
+        "page-away-next": {
+          from: { transform: "perspective(1400px) rotateY(0deg)", filter: "brightness(1)" },
+          to: { transform: "perspective(1400px) rotateY(-90deg)", filter: "brightness(0.7)" },
+        },
+        "page-away-prev": {
+          from: { transform: "perspective(1400px) rotateY(0deg)", filter: "brightness(1)" },
+          to: { transform: "perspective(1400px) rotateY(90deg)", filter: "brightness(0.7)" },
+        },
+        "page-in-next": {
+          from: { transform: "perspective(1400px) rotateY(90deg)", filter: "brightness(0.75)" },
+          to: { transform: "perspective(1400px) rotateY(0deg)", filter: "brightness(1)" },
+        },
+        "page-in-prev": {
+          from: { transform: "perspective(1400px) rotateY(-90deg)", filter: "brightness(0.75)" },
+          to: { transform: "perspective(1400px) rotateY(0deg)", filter: "brightness(1)" },
+        },
       },
       animation: {
         "book-open": "book-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both",
@@ -85,6 +117,14 @@ const config: Config = {
         "grab-next": "grab-next 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
         "grab-prev": "grab-prev 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
         "fade-in": "fade-in 0.3s ease-out both",
+        "leaf-lift-right": "leaf-lift-right 0.36s cubic-bezier(0.55, 0, 0.85, 0.35) both",
+        "leaf-land-left": "leaf-land-left 0.46s cubic-bezier(0.15, 0.65, 0.35, 1) both",
+        "leaf-lift-left": "leaf-lift-left 0.36s cubic-bezier(0.55, 0, 0.85, 0.35) both",
+        "leaf-land-right": "leaf-land-right 0.46s cubic-bezier(0.15, 0.65, 0.35, 1) both",
+        "page-away-next": "page-away-next 0.36s cubic-bezier(0.55, 0, 0.85, 0.35) both",
+        "page-away-prev": "page-away-prev 0.36s cubic-bezier(0.55, 0, 0.85, 0.35) both",
+        "page-in-next": "page-in-next 0.46s cubic-bezier(0.15, 0.65, 0.35, 1) both",
+        "page-in-prev": "page-in-prev 0.46s cubic-bezier(0.15, 0.65, 0.35, 1) both",
       },
     },
   },

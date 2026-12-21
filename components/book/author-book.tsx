@@ -29,24 +29,26 @@ export function AuthorBook() {
         <>
           <BookTitle id={TITLE_ID} title={site.name} />
           {hasText(author.headline) ? (
-            <p className="mb-2 text-pretty font-serif text-lg italic leading-relaxed text-charcoal/90">
+            <p className="mb-2 text-pretty font-serif text-base italic leading-relaxed text-charcoal/90">
               {author.headline}
             </p>
           ) : null}
           <p className="mb-1 font-serif text-sm text-ink-muted">Also known as {alias}</p>
           {hasText(educationLine) ? (
-            <p className="mb-4 font-serif text-sm leading-relaxed text-charcoal">{educationLine}</p>
+            <p className="mb-3 font-serif text-sm leading-snug text-charcoal">{educationLine}</p>
           ) : null}
-          <Tags items={author.topSkills ?? []} max={8} />
+          <div className="md:max-lg:hidden">
+            <Tags items={author.topSkills ?? []} max={8} />
+          </div>
 
           {jobs.length > 0 ? (
             <>
               <OrnamentDivider />
               <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-muted">Experience</h2>
-              <ol className="flex flex-col gap-3">
+              <ol className="flex flex-col gap-2">
                 {jobs.map((job) => (
                   <li key={`${job.org}-${job.period}`}>
-                    <p className="font-serif text-base font-bold leading-snug text-charcoal">{job.role}</p>
+                    <p className="font-serif text-[15px] font-bold leading-snug text-charcoal">{job.role}</p>
                     <p className="font-serif text-sm italic text-ink-muted">
                       {[job.org, job.period].filter(hasText).join(" \u00B7 ")}
                     </p>
@@ -61,7 +63,9 @@ export function AuthorBook() {
         <>
           <div className="flex flex-col gap-3">
             {summary.slice(0, 2).map((paragraph, i) => (
-              <Prose key={paragraph} text={paragraph} dropCap={i === 0} />
+              <div key={paragraph} className={i > 0 ? "md:max-lg:hidden" : undefined}>
+                <Prose text={paragraph} dropCap={i === 0} />
+              </div>
             ))}
           </div>
           {hasText(author.recognition) ? (

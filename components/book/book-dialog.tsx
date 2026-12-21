@@ -52,7 +52,14 @@ function BookDialogInner({
   const [entry] = useState<FlipDirection | "open">(() => takePendingFlip() ?? "open");
   const [closing, setClosing] = useState(false);
   const [shelving, setShelving] = useState<FlipDirection | null>(null);
+  const [landed, setLanded] = useState(entry === "open");
   const leaving = useRef(false);
+
+  useEffect(() => {
+    if (landed) return;
+    const timer = window.setTimeout(() => setLanded(true), 600);
+    return () => window.clearTimeout(timer);
+  }, [landed]);
   const pendingHref = useRef<string | null>(null);
 
   const finishShelving = useCallback(() => {
@@ -81,7 +88,7 @@ function BookDialogInner({
       }
       router.prefetch(target.href);
       setShelving(direction);
-      window.setTimeout(finishShelving, 450);
+      window.setTimeout(finishShelving, 380);
     },
     [next, prev, router, finishShelving],
   );
@@ -136,15 +143,24 @@ function BookDialogInner({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [close, go]);
 
-  const entryAnimation =
-    entry === "next" ? "animate-grab-next" : entry === "prev" ? "animate-grab-prev" : "animate-book-open";
-  const motionClass = closing
-    ? "animate-book-close"
-    : shelving === "next"
-      ? "animate-shelve-next"
-      : shelving === "prev"
-        ? "animate-shelve-prev"
-        : entryAnimation;
+  /* Two-page spread turns its leaves at the spine; the stacked mobile page swings as one sheet. */
+  const spread = !single;
+  const arriving = landed ? null : entry === "open" ? null : entry;
+  const PAGE_IN = {
+    next: spread ? "max-md:animate-page-in-next" : "animate-page-in-next",
+    prev: spread ? "max-md:animate-page-in-prev" : "animate-page-in-prev",
+  } as const;
+  const PAGE_AWAY = {
+    next: spread ? "max-md:animate-page-away-next" : "animate-page-away-next",
+    prev: spread ? "max-md:animate-page-away-prev" : "animate-page-away-prev",
+  } as const;
+  const entryAnimation = entry === "open" ? "animate-book-open" : PAGE_IN[entry];
+  const motionClass = closing ? "animate-book-close" : shelving ? PAGE_AWAY[shelving] : entryAnimation;
+  const leftLeaf =
+    shelving === "prev" ? "md:animate-leaf-lift-left" : arriving === "next" ? "md:animate-leaf-land-left" : "";
+  const rightLeaf =
+    shelving === "next" ? "md:animate-leaf-lift-right" : arriving === "prev" ? "md:animate-leaf-land-right" : "";
+  const leafPaper = leftLeaf || rightLeaf ? "leaf-paper" : "";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center md:p-6">
@@ -163,6 +179,15 @@ function BookDialogInner({
         onClick={close}
         aria-hidden="true"
       />
+
+      {/* Blank sheet revealed under a page swinging away on small screens. */}
+      {shelving || arriving ? (
+        <div
+          className="pointer-events-none absolute inset-0 md:hidden"
+          style={{ backgroundImage: "linear-gradient(135deg, hsl(38 40% 62%) 0%, hsl(36 36% 54%) 100%)" }}
+          aria-hidden="true"
+        />
+      ) : null}
 
       {/* The clip path also clips shadows, so the shadow lives on this wrapper. */}
       <div
@@ -228,7 +253,7 @@ function BookDialogInner({
             </div>
           </div>
         ) : (
-          <div className="relative z-10 flex flex-none flex-col md:min-h-0 md:flex-1 md:flex-row">
+          <div className="relative z-10 flex flex-none flex-col md:min-h-0 md:flex-1 md:flex-row md:[perspective:2200px]">
             {/* Center crease: fold shadow, a crisp ink line and a thin highlight */}
             <div
               className="pointer-events-none absolute inset-y-0 hidden w-[66px] md:block"
@@ -239,12 +264,16 @@ function BookDialogInner({
               }}
               aria-hidden="true"
             />
-            <div className="page-scroll flex flex-col px-6 pb-6 pt-2 md:min-h-0 md:w-1/2 md:flex-none md:overflow-y-auto md:pb-4 md:pl-14 md:pr-12 md:pt-12">
+            <div
+              className={`page-scroll flex flex-col px-6 pb-6 pt-2 md:min-h-0 md:w-1/2 md:flex-none md:origin-right md:overflow-y-auto md:pb-4 md:pl-14 md:pr-12 md:pt-12 ${leftLeaf} ${leftLeaf ? leafPaper : ""}`}
+            >
               {left}
               {leftFooter ? <div className="mt-auto hidden pt-6 md:block">{leftFooter}</div> : null}
             </div>
             <div className="mx-6 h-px bg-charcoal/15 md:hidden" aria-hidden="true" />
-            <div className="flex flex-col md:min-h-0 md:w-1/2 md:flex-none">
+            <div
+              className={`flex flex-col md:min-h-0 md:w-1/2 md:flex-none md:origin-left ${rightLeaf} ${rightLeaf ? leafPaper : ""}`}
+            >
               <div className="page-scroll flex flex-col px-6 pb-6 pt-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:pb-4 md:pl-12 md:pr-14 md:pt-16">
                 {right}
               </div>
